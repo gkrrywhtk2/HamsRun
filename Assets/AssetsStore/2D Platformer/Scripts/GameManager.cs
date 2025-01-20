@@ -13,28 +13,23 @@ namespace Platformer
         private PlayerController player;
         public GameObject deathPlayerPrefab;
         public Text coinText;
+        //GameSetting
+
+        public bool isPlay;
 
         void Start()
         {
-            player = GameObject.Find("Player").GetComponent<PlayerController>();
+           // player = GameObject.Find("Player").GetComponent<PlayerController>();
         }
 
         void Update()
         {
             coinText.text = coinsCounter.ToString();
-            if(player.deathState == true)
-            {
-                playerGameObject.SetActive(false);
-                GameObject deathPlayer = (GameObject)Instantiate(deathPlayerPrefab, playerGameObject.transform.position, playerGameObject.transform.rotation);
-                deathPlayer.transform.localScale = new Vector3(playerGameObject.transform.localScale.x, playerGameObject.transform.localScale.y, playerGameObject.transform.localScale.z);
-                player.deathState = false;
-                Invoke("ReloadLevel", 3);
-            }
         }
 
         private void ReloadLevel()
         {
-            Application.LoadLevel(Application.loadedLevel);
+           // Application.LoadLevel(Application.loadedLevel);
         }
     }
 }
