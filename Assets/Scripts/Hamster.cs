@@ -30,7 +30,10 @@ public class Hamster : MonoBehaviour
         if(ray.collider != null){
             Debug.Log(ray.collider.gameObject.name + "");
             anim.SetBool("ReturnRun", true);
+            GetComponent<JumpScript>().isJumping = false;
+             GetComponent<JumpScript>().nowflying = false;
             }
+            
         }
         }
        
