@@ -1,3 +1,4 @@
+using Platformer;
 using UnityEngine;
 using UnityEngine.Android;
 
@@ -6,11 +7,14 @@ public class Hamster : MonoBehaviour
 
     private Rigidbody2D rb; // Rigidbody2D 컴포넌트
     Animator anim;
+    public Transform coinPoint;
+  
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
+
     }
 
     void Update()
@@ -19,24 +23,19 @@ public class Hamster : MonoBehaviour
 
     }
 
-  
-    private void FixedUpdate() {
-
-        //Landing Platform
-        if(rb.linearVelocity.y < 0){
-        Debug.DrawRay(rb.position, Vector3.down, new Color(0,1,0));
-        RaycastHit2D ray = Physics2D.Raycast(rb.position, Vector3.down, 2, LayerMask.GetMask("Block"));
-
-        if(ray.collider != null){
-            Debug.Log(ray.collider.gameObject.name + "");
-            anim.SetBool("ReturnRun", true);
-            GetComponent<JumpScript>().isJumping = false;
-             GetComponent<JumpScript>().nowflying = false;
-            }
-            
+    private void OnTriggerEnter2D(Collider2D other) {
+        if(other.gameObject.tag == "Coin"){
+            GameManager.instance.coinsCounter++;
+            other.gameObject.SetActive(false);
         }
+
+        if(other.gameObject.tag == "Enemy"){
+            GameManager.instance.GameOver();
         }
-       
     }
+
+
+
+}
     
 

@@ -10,7 +10,7 @@ public class JumpScript : MonoBehaviour
 
 
         //점프 상태
-    private bool isCharging = false; // 점프 충전 ~ 점프 직전
+    public bool isCharging = false; // 점프 충전 ~ 점프 직전
     public bool isJumping = false;//점프 충전 ~ 착지
     public bool nowflying = false;//점프 후 ~ 착지
 
@@ -22,10 +22,14 @@ public class JumpScript : MonoBehaviour
     private Rigidbody2D rb;
     private Animator anim;
 
+    //  
+    public float coinVec;//100이 되면 코인 생성
+
     private void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
+        coinVec = 0;
     }
 
     private void Update()
@@ -49,6 +53,7 @@ public class JumpScript : MonoBehaviour
     }
 
     GlindGravty();
+    MakeCoin();
     
     }
 
@@ -70,6 +75,7 @@ public class JumpScript : MonoBehaviour
     private void Move()
     {
         transform.Translate(Vector2.right * moveSpeed * Time.deltaTime);
+        coinVec += Time.deltaTime;
     }
 
     // UI 버튼용 점프 시작
@@ -113,32 +119,8 @@ public class JumpScript : MonoBehaviour
         }
         
     }
-     private void FixedUpdate() {
+   
 
-        //Landing Platform
-        if(rb.linearVelocity.y < 0){
-        Debug.DrawRay(rb.position, Vector3.down, new Color(0,1,0));
-        RaycastHit2D ray = Physics2D.Raycast(rb.position, Vector3.down, 2, LayerMask.GetMask("Block"));
-
-        if(ray.collider != null){
-            Debug.Log(ray.collider.gameObject.name + "");
-           
-            isJumping = false;
-            nowflying = false;
-            anim.SetBool("Glind", false);
-            anim.SetBool("ReturnIdle", false);
-            rb.gravityScale = 3;
-                if(automove == true){
-                    anim.SetBool("ReturnRun", true);
-                }
-                else{
-                     anim.SetBool("ReturnIdle", true);
-                }
-
-            }
-            
-        }
-        }
        
     public void AutoMoveOnOff(){
         if(automove == true){
@@ -167,4 +149,44 @@ public class JumpScript : MonoBehaviour
             rb.gravityScale = 3;
         }
     }
+
+    public void MakeCoin()
+    {
+            if(coinVec < 10)
+                return;
+         coinVec = 0;
+         GameObject coin = GameManager.instance.poolManager.Get(0); // 풀에서 코인 가져오기
+         coin.transform.position =GameManager.instance.hamster.coinPoint.position; // 코인 위치 설정
+    }
+
+
+private void FixedUpdate() {
+
+        //Landing Platform
+        if(rb.linearVelocity.y < 0){
+            Debug.Log("착지");
+        Debug.DrawRay(rb.position, Vector3.down, new Color(0,1,0));
+        RaycastHit2D ray = Physics2D.Raycast(rb.position, Vector3.down, 1.5f, LayerMask.GetMask("Block"));
+
+        if(ray.collider != null){
+            Debug.Log(ray.collider.gameObject.name + "");
+           
+            isJumping = false;
+            nowflying = false;
+            anim.SetBool("Glind", false);
+            anim.SetBool("ReturnIdle", false);
+            rb.gravityScale = 3;
+                if(automove == true){
+                    anim.SetBool("ReturnRun", true);
+                }
+                else{
+                     anim.SetBool("ReturnIdle", true);
+                }
+
+            }
+            
+        }
+        }
+        
+   
 }
