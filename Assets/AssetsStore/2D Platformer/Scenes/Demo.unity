@@ -7704,8 +7704,8 @@ MonoBehaviour:
   maxJumpPower: 18
   chargeRate: 5
   isJumping: 0
-  automove: 1
   nowflying: 0
+  automove: 1
 --- !u!1001 &1595057153
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8277,6 +8277,18 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+        - m_Target: {fileID: 1540809562}
+          m_TargetAssemblyTypeName: JumpScript, Assembly-CSharp
+          m_MethodName: Glinding
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
   - eventID: 3
     callback:
       m_PersistentCalls:
@@ -8284,6 +8296,18 @@ MonoBehaviour:
         - m_Target: {fileID: 1540809562}
           m_TargetAssemblyTypeName: JumpScript, Assembly-CSharp
           m_MethodName: OnJumpPerform
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 1540809562}
+          m_TargetAssemblyTypeName: JumpScript, Assembly-CSharp
+          m_MethodName: GlindingOff
           m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}

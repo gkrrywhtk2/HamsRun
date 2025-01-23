@@ -8,12 +8,15 @@ public class JumpScript : MonoBehaviour
              public float maxJumpPower = 60f; // 최대 점프 파워
                  public float chargeRate = 5f; // 점프 충전 속도
 
-    private bool isCharging = false; // 점프 충전 상태
-    public bool isJumping = false;//점프 상태
+
+        //점프 상태
+    private bool isCharging = false; // 점프 충전 ~ 점프 직전
+    public bool isJumping = false;//점프 충전 ~ 착지
+    public bool nowflying = false;//점프 후 ~ 착지
 
     private float jumpCharge = 0f; // 점프 충전량
     public bool automove = true;
-    public bool nowflying = false;
+  
 
 
     private Rigidbody2D rb;
@@ -44,7 +47,24 @@ public class JumpScript : MonoBehaviour
             Move();
         }
     }
-       
+
+    GlindGravty();
+    
+    }
+
+    public void GlindGravty(){
+        if(!anim.GetBool("Glind"))
+            return;//글라인드 상태인지 확인
+
+        if(rb.linearVelocityY > 0)
+            return;//떨어지는중인지 확인
+        
+        bool oneTime = false;
+        if(oneTime == false){
+            oneTime = true;
+            rb.gravityScale = 1;
+        }
+        
     }
 
     private void Move()
@@ -105,6 +125,9 @@ public class JumpScript : MonoBehaviour
            
             isJumping = false;
             nowflying = false;
+            anim.SetBool("Glind", false);
+            anim.SetBool("ReturnIdle", false);
+            rb.gravityScale = 3;
                 if(automove == true){
                     anim.SetBool("ReturnRun", true);
                 }
@@ -127,6 +150,21 @@ public class JumpScript : MonoBehaviour
             automove = true;
              anim.SetBool("ReturnRun", true);
              anim.SetBool("ReturnIdle", false);
+        }
+    }
+
+    public void Glinding(){
+        if(nowflying == true){
+            anim.SetBool("ReturnIdle", false);
+            anim.SetBool("Glind", true);
+        
+        }
+    }
+    public void GlindingOff(){
+        if(nowflying == true && anim.GetBool("Glind")){
+            anim.SetBool("Glind", false);
+            anim.SetBool("ReturnIdle", true);
+            rb.gravityScale = 3;
         }
     }
 }
