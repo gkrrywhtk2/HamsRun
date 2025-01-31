@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class JumpScript : MonoBehaviour
 {
-   [SerializeField] private float moveSpeed = 5f; // 이동 속도
+   [SerializeField] public float moveSpeed = 5f; // 이동 속도
          public float minJumpPower = 40f; // 최소 점프 파워
              public float maxJumpPower = 60f; // 최대 점프 파워
                  public float chargeRate = 5f; // 점프 충전 속도

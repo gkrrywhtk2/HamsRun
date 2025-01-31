@@ -16,18 +16,28 @@ using UnityEngine.SceneManagement;
         public Hamster hamster;
         public GameObject deathPlayerPrefab;
         public Text coinText;
+        public Image[] Lifes;
         //GameSetting
         public static GameManager instance;
+    
+       
 
         public bool isPlay;
          [Header("#ManagerConnect")]
     public ObjectPooling poolManager;//오브젝트 풀링
+    public Hamster player;
 
         void Start()
         {
            // player = GameObject.Find("Player").GetComponent<PlayerController>();
             instance = this;
             Application.targetFrameRate = 90;
+            StartSetting();
+        }
+
+        public void StartSetting(){
+            player.life = 3;
+            player.LifeCheak();
         }
 
         public void ReStart(){
