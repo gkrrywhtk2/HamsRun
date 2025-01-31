@@ -14,11 +14,11 @@ private void OnTriggerExit2D(Collider2D collison) {
 
         switch(thisOject){
             case item.platform:
-              transform.Translate(Vector3.right * 105);
+              transform.Translate(Vector3.right * 140);
             break;
 
             case item.background:
-             transform.Translate(Vector3.right * 250);
+             transform.Translate(Vector3.right * 375);
             break;
         }
         
