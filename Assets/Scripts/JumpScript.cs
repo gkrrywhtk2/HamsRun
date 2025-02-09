@@ -1,5 +1,8 @@
 using System.Runtime.CompilerServices;
 using UnityEngine;
+using UnityEngine.UI;
+using System.Collections;
+using Unity.VisualScripting;
 
 public class JumpScript : MonoBehaviour
 {
@@ -15,9 +18,14 @@ public class JumpScript : MonoBehaviour
     public bool nowflying = false;//점프 후 ~ 착지
 
     private float jumpCharge = 0f; // 점프 충전량
+    private float silderCharge = 0;//슬라이드 표시 충전량, min점프량 땜시
     public bool automove = true;
   
-
+    //게이지
+    public Slider jumpSlider;//슬라이드 부모 오브젝트
+    public Image sliderBack;//슬라이드 백그라운드 이미지
+    public Image sliderFill;//슬라이드 FILL 이미지
+    public Animator jumpSliderAnim;//슬라이드 연출
 
     private Rigidbody2D rb;
     private Animator anim;
@@ -30,6 +38,37 @@ public class JumpScript : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
         coinVec = 0;
+    }
+      public void JumpSliderUpdate(){
+
+    }
+     private bool isHolding = false;  // 1초 후 true로 변경될 값
+    private Coroutine holdCoroutine;
+
+    public void SliderON()
+    {
+        // 코루틴 시작 (1초 후 isHolding = true)
+        holdCoroutine = StartCoroutine(HoldRoutine());
+    }
+
+    public void SliderOFF()
+    {
+        // 손을 떼면 isHolding을 false로 설정하고, 코루틴 정지
+        if (holdCoroutine != null)
+        {
+            StopCoroutine(holdCoroutine);
+        }
+        isHolding = false;
+        jumpSliderAnim.SetBool("Charge", false);
+    }
+
+    private IEnumerator HoldRoutine()
+    {
+        yield return new WaitForSeconds(0.2f); // 1초 대기
+        if(!isCharging)//차지중이 아니라면 정지
+            yield break;
+        isHolding = true; // 1초 후 true로 변경
+        jumpSliderAnim.SetBool("Charge", true);
     }
 
     private void Update()
@@ -95,12 +134,14 @@ public class JumpScript : MonoBehaviour
     // UI 버튼용 점프 충전
     public void OnJumpCharge()
     {
-
+        
        if (isCharging)
         {
             jumpCharge += chargeRate * Time.deltaTime;
+            silderCharge += chargeRate * Time.deltaTime;
             jumpCharge = Mathf.Clamp(jumpCharge, 0, maxJumpPower); // 최대 점프 파워 제한
-            Debug.Log("차지중");
+             silderCharge = Mathf.Clamp(silderCharge, 0, maxJumpPower); // 최대 점프 파워 제한
+            jumpSlider.value = silderCharge/(maxJumpPower - minJumpPower);//슬라이드 게이지
         }
     }
 
@@ -114,6 +155,7 @@ public class JumpScript : MonoBehaviour
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpCharge); // 점프 수행
             Debug.Log(jumpCharge);
             jumpCharge = 0f;
+            silderCharge = 0f;
          // 점프 애니메이션 실행
            anim.SetBool("Ready", false);
         }
@@ -158,6 +200,7 @@ public class JumpScript : MonoBehaviour
          GameObject coin = GameManager.instance.poolManager.Get(0); // 풀에서 코인 가져오기
          coin.transform.position =GameManager.instance.hamster.coinPoint.position; // 코인 위치 설정
     }
+  
 
 
 private void FixedUpdate() {
