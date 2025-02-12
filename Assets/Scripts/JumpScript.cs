@@ -1,8 +1,7 @@
-using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
-using Unity.VisualScripting;
+
 
 public class JumpScript : MonoBehaviour
 {
@@ -38,6 +37,7 @@ public class JumpScript : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
         coinVec = 0;
+        SpeedUp();
     }
       public void JumpSliderUpdate(){
 
@@ -73,7 +73,6 @@ public class JumpScript : MonoBehaviour
 
     private void Update()
     {
-        if(automove == true){
         if (!isCharging)
         {
             Move();
@@ -81,16 +80,6 @@ public class JumpScript : MonoBehaviour
         else{
             OnJumpCharge();
         }
-    }
-    else{
-        if(isCharging){
-            OnJumpCharge();
-        }
-        if(nowflying){
-            Move();
-        }
-    }
-
     GlindGravty();
     MakeCoin();
     
@@ -188,7 +177,7 @@ public class JumpScript : MonoBehaviour
         if(nowflying == true && anim.GetBool("Glind")){
             anim.SetBool("Glind", false);
             anim.SetBool("ReturnIdle", true);
-            rb.gravityScale = 3;
+            rb.gravityScale = 5;
         }
     }
 
@@ -218,7 +207,7 @@ private void FixedUpdate() {
             nowflying = false;
             anim.SetBool("Glind", false);
             anim.SetBool("ReturnIdle", false);
-            rb.gravityScale = 3;
+            rb.gravityScale = 5;
                 if(automove == true){
                     anim.SetBool("ReturnRun", true);
                 }
@@ -229,6 +218,20 @@ private void FixedUpdate() {
             }
             
         }
+        }
+
+        public void SpeedUp(){
+         //난이도 증가 함수
+         StartCoroutine(SpeedUpCorutine());
+        }
+        IEnumerator SpeedUpCorutine(){
+             while (true) // 무한 반복
+            {
+                yield return new WaitForSeconds(15f); // 15초마다 실행
+                moveSpeed += 1;
+            
+            }
+        
         }
         
    

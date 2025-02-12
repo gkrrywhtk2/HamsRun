@@ -11,7 +11,7 @@ public class Hamster : MonoBehaviour
     Animator anim;
     public Transform coinPoint;
     SpriteRenderer spr;
-    JumpScript jump;
+    public JumpScript jump;
     private bool nowHit;//true일때 무적
     //Info
 
@@ -87,22 +87,22 @@ public class Hamster : MonoBehaviour
     }
     IEnumerator LifeAnimation_Hit(){
         //라이프 깜빡임 연출
-        GameManager.instance.Lifes[life-1].gameObject.SetActive(true);
+        GameManager.instance.Lifes[life].gameObject.SetActive(true);
         yield return new WaitForSeconds(0.2f);
-         GameManager.instance.Lifes[life-1].gameObject.SetActive(false);
+         GameManager.instance.Lifes[life].gameObject.SetActive(false);
         yield return new WaitForSeconds(0.2f);
-         GameManager.instance.Lifes[life-1].gameObject.SetActive(true);
+         GameManager.instance.Lifes[life].gameObject.SetActive(true);
         yield return new WaitForSeconds(0.2f);
-         GameManager.instance.Lifes[life-1].gameObject.SetActive(false);
+         GameManager.instance.Lifes[life].gameObject.SetActive(false);
           yield return new WaitForSeconds(0.2f);
-         GameManager.instance.Lifes[life-1].gameObject.SetActive(true);
+         GameManager.instance.Lifes[life].gameObject.SetActive(true);
         yield return new WaitForSeconds(0.2f);
-         GameManager.instance.Lifes[life-1].gameObject.SetActive(false);
+         GameManager.instance.Lifes[life].gameObject.SetActive(false);
     }
     public void LifeCheak(){
         //현재 라이프를 확인하여 화면에 표시
         int maxLife = 10;
-        int spriteLife = life - 1;
+        int spriteLife = life;
         for(int i =0; i < maxLife; i++){
             //초기화
             GameManager.instance.Lifes[i].gameObject.SetActive(false);

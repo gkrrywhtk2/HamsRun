@@ -4,7 +4,7 @@ using Platformer;
 
 public class HUD : MonoBehaviour
 {
-     public enum InfoType {Coin}
+     public enum InfoType {Coin, Speed}
     public InfoType type;
 
 
@@ -26,6 +26,9 @@ public class HUD : MonoBehaviour
         {
             case InfoType.Coin:
             thisText.text = GameManager.instance.coinsCounter.ToString();
+                break;
+                case InfoType.Speed:
+            thisText.text = GameManager.instance.hamster.jump.moveSpeed.ToString();
                 break;
       
         }
