@@ -73,6 +73,9 @@ public class JumpScript : MonoBehaviour
 
     private void Update()
     {
+
+        if(GameManager.instance.isPaused == true)
+            return;
         if (!isCharging)
         {
             Move();

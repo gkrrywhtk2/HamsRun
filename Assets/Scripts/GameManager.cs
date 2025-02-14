@@ -12,7 +12,7 @@ using UnityEngine.SceneManagement;
         public GameObject playerGameObject;
         public GameObject restartButton;
         public GameObject backGround;//일시정지 시 배경 어둡게;
-        private bool isPaused = false; // 게임이 일시정지 상태인지 확인
+        public bool isPaused = true; // 게임이 일시정지 상태인지 확인
         public Hamster hamster;
         public GameObject deathPlayerPrefab;
         public Text coinText;
@@ -26,18 +26,37 @@ using UnityEngine.SceneManagement;
          [Header("#ManagerConnect")]
     public ObjectPooling poolManager;//오브젝트 풀링
     public Hamster player;
+      [Header("#UI Object")]
+      public GameObject startButton;//게임시작 버튼
+      public GameObject title;//타이틀
+      public GameObject characterSelectUI;//햄스터 선택창
+      public GameObject characterSelectUI_BackGround;//햄스터 선택창 백그라운드
+      public GameObject gameShadow;//햄스터의 자식 오브젝트 게임 시작시 검은색 화면으로 화면 가려줌
 
         void Start()
         {
            // player = GameObject.Find("Player").GetComponent<PlayerController>();
             instance = this;
             Application.targetFrameRate = 90;
-            StartSetting();
+            gameShadow.gameObject.SetActive(false);
+        }
+        public void StartButton(){
+                 StartSetting();
+        }
+
+        public void ShowCharacterSeletedUI(){
+            //타이틀 화면에서 게임시작 누르면 캐릭터 선택창으로 넘어가는 함수
+            characterSelectUI.gameObject.SetActive(true);
+            characterSelectUI_BackGround.gameObject.SetActive(true);
         }
 
         public void StartSetting(){
+            startButton.gameObject.SetActive(false);
             player.life = 3;
             player.LifeCheak();
+            isPaused = false;
+            characterSelectUI.gameObject.SetActive(false);
+            title.gameObject.SetActive(false);
         }
 
         public void ReStart(){
