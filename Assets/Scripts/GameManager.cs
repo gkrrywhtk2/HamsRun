@@ -19,9 +19,7 @@ using UnityEngine.SceneManagement;
         public Image[] Lifes;
         //GameSetting
         public static GameManager instance;
-    
-       
-
+        public BackendManager backendManager;
         public bool isPlay;
          [Header("#ManagerConnect")]
     public ObjectPooling poolManager;//오브젝트 풀링

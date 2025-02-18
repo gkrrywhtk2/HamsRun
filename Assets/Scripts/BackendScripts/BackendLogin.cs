@@ -1,5 +1,4 @@
 using BackEnd;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 public class BackendLogin : MonoBehaviour
@@ -7,14 +6,16 @@ public class BackendLogin : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public void StartGuestLogin()
     {
-        BackendReturnObject bro = Backend.BMember.GuestLogin("°Ô½ºÆ® ·Î±×ÀÎ");
+        BackendReturnObject bro = Backend.BMember.GuestLogin("ï¿½Ô½ï¿½Æ® ï¿½Î±ï¿½ï¿½ï¿½");
         if (bro.IsSuccess())
         {
-            Debug.Log("°Ô½ºÆ® ·Î±×ÀÎ ¼º°ø");
+            GameManager.instance.backendManager.debugLog.text = "Suceess" + bro;
+            Debug.Log("ï¿½Ô½ï¿½Æ® ï¿½Î±ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½");
         }
         else
         {
-            Debug.Log("°Ô½ºÆ® ·Î±×ÀÎ ½ÇÆÐ");
+             GameManager.instance.backendManager.debugLog.text = "Suceess" + bro;
+            Debug.Log("ï¿½Ô½ï¿½Æ® ï¿½Î±ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½");
         }
     }
 }

@@ -1,20 +1,26 @@
 using UnityEngine;
 using BackEnd;
+using TMPro;
 
 public class BackendManager : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public TMP_Text debugLog;
     void Start()
     {
         var bro = Backend.Initialize();
 
         if (bro.IsSuccess())
         {
-            Debug.Log("¹é¿£µå ÃÊ±âÈ­ ¼º°ø : " + bro);
+            debugLog.text = "succees" + bro;
+            Debug.Log("ï¿½é¿£ï¿½ï¿½ ï¿½Ê±ï¿½È­ ï¿½ï¿½ï¿½ï¿½ : " + bro);
         }
         else
         {
-            Debug.Log("¹é¿£µå ÃÊ±âÈ­ ½ÇÆÐ : " + bro);
+            debugLog.text = "fail" + bro;
+            Debug.Log("ï¿½é¿£ï¿½ï¿½ ï¿½Ê±ï¿½È­ ï¿½ï¿½ï¿½ï¿½ : " + bro);
         }
     }
+
+    
 }
