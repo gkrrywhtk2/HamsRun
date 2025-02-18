@@ -32,6 +32,8 @@ using UnityEngine.SceneManagement;
       public GameObject characterSelectUI;//햄스터 선택창
       public GameObject characterSelectUI_BackGround;//햄스터 선택창 백그라운드
       public GameObject gameShadow;//햄스터의 자식 오브젝트 게임 시작시 검은색 화면으로 화면 가려줌
+        public GameObject backGroundAnim;//물방울 
+        public GameObject ChangeSceneEffect;//햄스터 얼빡
 
         void Start()
         {
@@ -45,12 +47,38 @@ using UnityEngine.SceneManagement;
         }
 
         public void ShowCharacterSeletedUI(){
-            //타이틀 화면에서 게임시작 누르면 캐릭터 선택창으로 넘어가는 함수
+           StartCoroutine(ShowCharacterSeletedUI_Corutine());
+        }
+        IEnumerator ShowCharacterSeletedUI_Corutine(){
+             //타이틀 화면에서 게임시작 누르면 캐릭터 선택창으로 넘어가는 함수
+              ChangeSceneEffect.gameObject.SetActive(true);
+              yield return new WaitForSeconds(1);//1초 뒤 활성화
+            backGroundAnim.gameObject.SetActive(true);
             characterSelectUI.gameObject.SetActive(true);
             characterSelectUI_BackGround.gameObject.SetActive(true);
+           
+        }
+        public void RetrunMainScene(){
+          StartCoroutine(RetrunMainScene_Corutine());
+
+
+        }
+        IEnumerator RetrunMainScene_Corutine(){
+ //메인 화면으로 돌아가는 버튼, 캐릭터 선택창에서 호출
+
+  ChangeSceneEffect.gameObject.SetActive(true);
+
+ yield return new WaitForSeconds(1);//1초 뒤 활성화
+            title.gameObject.SetActive(true);
+            backGroundAnim.gameObject.SetActive(false);
+             characterSelectUI.gameObject.SetActive(false);
+            characterSelectUI_BackGround.gameObject.SetActive(false);
+            
+
         }
 
         public void StartSetting(){
+            backGroundAnim.gameObject.SetActive(false);
             startButton.gameObject.SetActive(false);
             player.life = 3;
             player.LifeCheak();
