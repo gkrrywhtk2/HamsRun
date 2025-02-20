@@ -32,6 +32,8 @@ using UnityEngine.SceneManagement;
       public GameObject gameShadow;//햄스터의 자식 오브젝트 게임 시작시 검은색 화면으로 화면 가려줌
         public GameObject backGroundAnim;//물방울 
         public GameObject ChangeSceneEffect;//햄스터 얼빡
+        public GameObject characterInfoUI;//햄스터 상세 정보UI
+
 
         void Start()
         {
@@ -39,7 +41,7 @@ using UnityEngine.SceneManagement;
             instance = this;
             Application.targetFrameRate = 90;
             gameShadow.gameObject.SetActive(false);
-        }
+        }  
         public void StartButton(){
                  StartSetting();
         }
@@ -95,6 +97,15 @@ using UnityEngine.SceneManagement;
             Time.timeScale = 0; // 게임 시간 정지
             backGround.gameObject.SetActive(true);
             isPaused = true;
+        }
+
+        public void ShowCharacterInfo(){
+            characterInfoUI.gameObject.SetActive(true);
+
+        }
+
+        public void HideCharacterInfo(){
+              characterInfoUI.gameObject.SetActive(false);
         }
 
         public void TogglePause()
