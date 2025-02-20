@@ -18,12 +18,14 @@ public class BackendManager : MonoBehaviour
 
         if (bro.IsSuccess())
         {
-            Debug.Log("╧И©ё╣Е цй╠Бх╜ ╪╨╟Ь : " + bro);
+            Debug.Log("О©╫И©ёО©╫О©╫ О©╫й╠О©╫х╜ О©╫О©╫О©╫О©╫ : " + bro);
+            Debug.Log("Л·░К▐≥ К║°Й╥╦Л²╦ Л└╠ЙЁ╣ : " + bro);
             AutoLogin();
         }
         else
         {
-            Debug.Log("╧И©ё╣Е цй╠Бх╜ ╫гфп : " + bro);
+            Debug.Log("О©╫И©ёО©╫О©╫ О©╫й╠О©╫х╜ О©╫О©╫О©╫О©╫ : " + bro);
+             Debug.Log("Л·░К▐≥ К║°Й╥╦Л²╦ Л▀╓М▄╗ : " + bro);
         }
     }
 
@@ -32,56 +34,56 @@ public class BackendManager : MonoBehaviour
         BackendReturnObject bro = Backend.BMember.LoginWithTheBackendToken();
         if (bro.IsSuccess())
         {
-            Debug.Log("юз╣© ╥н╠вюн ╪╨╟Ь"); //statusCode : 201
+            Debug.Log("О©╫з╣О©╫ О©╫н╠О©╫О©╫О©╫ О©╫О©╫О©╫О©╫"); //statusCode : 201
         }
         else
         {
-            Debug.Log("юз╣© ╥н╠вюн ╫гфп");
+            Debug.Log("О©╫з╣О©╫ О©╫н╠О©╫О©╫О©╫ О©╫О©╫О©╫О©╫");
         }
     }
 
     public void StartGuestLogin()
     {
-        BackendReturnObject bro = Backend.BMember.GuestLogin("╟т╫╨ф╝ ╥н╠вюн");
+        BackendReturnObject bro = Backend.BMember.GuestLogin("О©╫т╫О©╫ф╝ О©╫н╠О©╫О©╫О©╫");
         if (bro.IsSuccess())
         {
-            Debug.Log("╟т╫╨ф╝ ╥н╠вюн ╪╨╟Ь : "+bro);
+            Debug.Log("О©╫т╫О©╫ф╝ О©╫н╠О©╫О©╫О©╫ О©╫О©╫О©╫О©╫ : "+bro);
             InitUserData();
         }
         else
         {
-            Debug.Log("╟т╫╨ф╝ ╥н╠вюн ╫гфп : "+bro);
+            Debug.Log("О©╫т╫О©╫ф╝ О©╫н╠О©╫О©╫О©╫ О©╫О©╫О©╫О©╫ : "+bro);
         }
     }
 
     public void StartLogout()
     {
-        // ╪╜╧Ж©║ ю╞юЗ ╣Н╥ою╨ ╣г╬Нюжю╫
+        // О©╫О©╫О©╫О©╫О©╫О©╫ О©╫О©╫О©╫О©╫ О©╫О©╫О©╫О©╫О©╫ О©╫г╬О©╫О©╫О©╫О©╫О©╫
 
-        Backend.BMember.DeleteGuestInfo(); //╠Б╠Б ╥ндц ╣╔юлем ╩Ха╕
+        Backend.BMember.DeleteGuestInfo(); //О©╫О©╫О©╫ О©╫О©╫О©╫О©╫ О©╫О©╫О©╫О©╫О©╫О©╫ О©╫О©╫О©╫О©╫
         
         BackendReturnObject bro = Backend.BMember.Logout(); //Delete AccessToken, RefreshToken
         if (bro.IsSuccess())
         {
-            Debug.Log("╥н╠в╬ф©Т ╪╨╟Ь : " + bro); //statusCode : 204
+            Debug.Log("О©╫н╠в╬ф©О©╫ О©╫О©╫О©╫О©╫ : " + bro); //statusCode : 204
         }
         else
         {
-            Debug.Log("╥н╠в╬ф©Т ╫гфп : " + bro);
+            Debug.Log("О©╫н╠в╬ф©О©╫ О©╫О©╫О©╫О©╫ : " + bro);
         }
     }
 
     public void StartSignOut()
     {
-        // ю╞юЗ ╩Ха╕
+        // О©╫О©╫О©╫О©╫ О©╫О©╫О©╫О©╫
 
-        Backend.BMember.WithdrawAccount(); //аО╫ц х╦©Ь е╩еП
-        Debug.Log("х╦©Ь е╩еП ©о╥А");
+        Backend.BMember.WithdrawAccount(); //О©╫О©╫О©╫ х╦О©╫О©╫ е╩О©╫О©╫
+        Debug.Log("х╦О©╫О©╫ е╩О©╫О©╫ О©╫о╥О©╫");
     }
 
     public void InitUserData()
     {
-        Debug.Log("цй╠Б ╣╔юлем ╩Пют ╫цюш");
+        Debug.Log("О©╫й╠О©╫ О©╫О©╫О©╫О©╫О©╫О©╫ О©╫О©╫О©╫О©╫ О©╫О©╫О©╫О©╫");
 
         BackendReturnObject bro = Backend.BMember.GetUserInfo();
 
@@ -95,29 +97,29 @@ public class BackendManager : MonoBehaviour
         var bro2 = Backend.GameData.Insert("USER_DATA", param);
         if (bro2.IsSuccess())
         {
-            Debug.Log("цй╠Б ╣╔юлем ╩Пют ╪╨╟Ь");
+            Debug.Log("О©╫й╠О©╫ О©╫О©╫О©╫О©╫О©╫О©╫ О©╫О©╫О©╫О©╫ О©╫О©╫О©╫О©╫");
         }
     }
     public void GetUserData()
     {
-        Debug.Log("ю╞юЗ ╣╔юлем а╤х╦ ╫цюш");
+        Debug.Log("О©╫О©╫О©╫О©╫ О©╫О©╫О©╫О©╫О©╫О©╫ О©╫О©╫х╦ О©╫О©╫О©╫О©╫");
 
         var bro = Backend.GameData.GetMyData("USER_DATA", new Where());
         if (bro.IsSuccess())
         {
-            Debug.Log("ю╞юЗ ╣╔юлем а╤х╦ ╪╨╟Ь : "+bro);
-            LitJson.JsonData gameDataJson = bro.FlattenRows(); //Jsonю╦╥н ╦╝ео╣х ╣╔юлем╦╕ ╧ч╬ф©х
+            Debug.Log("О©╫О©╫О©╫О©╫ О©╫О©╫О©╫О©╫О©╫О©╫ О©╫О©╫х╦ О©╫О©╫О©╫О©╫ : "+bro);
+            LitJson.JsonData gameDataJson = bro.FlattenRows(); //JsonО©╫О©╫О©╫О©╫ О©╫О©╫О©╫о╣О©╫ О©╫О©╫О©╫О©╫О©╫м╦О©╫ О©╫ч╬ф©О©╫
             Debug.Log("JSON : "+ gameDataJson.ToJson());
 
-            //╧ч╬ф©б ╣╔юлем ╟Ё╪Ж╟║ 0юл╦И ╣╔юлем а╦юГ x
+            //О©╫ч╬ф©О©╫ О©╫О©╫О©╫О©╫О©╫О©╫ О©╫О©╫О©╫О©╫О©╫О©╫ 0О©╫л╦О©╫ О©╫О©╫О©╫О©╫О©╫О©╫ О©╫О©╫О©╫О©╫ x
             if (gameDataJson.Count <= 0)
             {
-                Debug.LogWarning("╣╔юлем╟║ а╦юГгоаЖ ╬йю╫");
+                Debug.LogWarning("О©╫О©╫О©╫О©╫О©╫м╟О©╫ О©╫О©╫О©╫О©╫О©╫О©╫О©╫О©╫ О©╫О©╫О©╫О©╫");
             }
             else
             {
                 Debug.Log(
-                    $"ю╞юЗ ╣╔юлем цБ╥б\n"+
+                    $"О©╫О©╫О©╫О©╫ О©╫О©╫О©╫О©╫О©╫О©╫ О©╫О©╫О©╫\n"+
                     $"gamerId : {gameDataJson[0]["gamerId"].ToString()}\n" +
                     $"coin : {gameDataJson[0]["coin"].ToString()}"
                     );
@@ -126,18 +128,18 @@ public class BackendManager : MonoBehaviour
         }
         else
         {
-            Debug.Log("ю╞юЗ ╣╔юлем а╤х╦ ╫гфп" + bro);
+            Debug.Log("О©╫О©╫О©╫О©╫ О©╫О©╫О©╫О©╫О©╫О©╫ О©╫О©╫х╦ О©╫О©╫О©╫О©╫" + bro);
         }
     }
 
     public void UpdateUserData()
     {
-        Debug.Log("ю╞юЗ ╣╔юлем ╪Жа╓ ╫цюш");
+        Debug.Log("О©╫О©╫О©╫О©╫ О©╫О©╫О©╫О©╫О©╫О©╫ О©╫О©╫О©╫О©╫ О©╫О©╫О©╫О©╫");
 
         var bro = Backend.GameData.GetMyData("USER_DATA", new Where());
         if (bro.IsSuccess())
         {
-            Debug.Log("ю╞юЗ ╣╔юлем ╪Жа╓ аъ...");
+            Debug.Log("О©╫О©╫О©╫О©╫ О©╫О©╫О©╫О©╫О©╫О©╫ О©╫О©╫О©╫О©╫ О©╫О©╫...");
 
             userData.coin = int.Parse(coinText.text);
 
@@ -147,11 +149,11 @@ public class BackendManager : MonoBehaviour
 
             var bro2 = Backend.GameData.UpdateWithCalculation("USER_DATA",new Where(), param);
             userData.coin = 0;
-            Debug.Log("ю╞юЗ ╣╔юлем ╪Жа╓ ╪╨╟Ь");
+            Debug.Log("О©╫О©╫О©╫О©╫ О©╫О©╫О©╫О©╫О©╫О©╫ О©╫О©╫О©╫О©╫ О©╫О©╫О©╫О©╫");
         }
         else
         {
-            Debug.Log("ю╞юЗ ╣╔юлем ╪Жа╓ ╫гфп" + bro);
+            Debug.Log("О©╫О©╫О©╫О©╫ О©╫О©╫О©╫О©╫О©╫О©╫ О©╫О©╫О©╫О©╫ О©╫О©╫О©╫О©╫" + bro);
         }
 
     }
