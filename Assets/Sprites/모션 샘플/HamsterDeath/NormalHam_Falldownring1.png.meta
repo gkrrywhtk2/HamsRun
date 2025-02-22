@@ -144,130 +144,20 @@ TextureImporter:
       name: NormalHam_Falldownring1_0
       rect:
         serializedVersion: 2
-        x: 379
-        y: 460
-        width: 166
-        height: 40
+        x: 0
+        y: 0
+        width: 750
+        height: 750
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 329fdc507a43c7d50800000000000000
-      internalID: 6736317034600986915
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: NormalHam_Falldownring1_1
-      rect:
-        serializedVersion: 2
-        x: 389
-        y: 429
-        width: 44
-        height: 43
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4854e080988e394c0800000000000000
-      internalID: -4281823145455893116
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: NormalHam_Falldownring1_2
-      rect:
-        serializedVersion: 2
-        x: 548
-        y: 460
-        width: 45
-        height: 44
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ac826884664db1a10800000000000000
-      internalID: 1881330805125818570
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: NormalHam_Falldownring1_3
-      rect:
-        serializedVersion: 2
-        x: 591
-        y: 385
-        width: 114
-        height: 92
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 21542142390b448b0800000000000000
-      internalID: -5168812326302628590
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: NormalHam_Falldownring1_4
-      rect:
-        serializedVersion: 2
-        x: 429
-        y: 387
-        width: 185
-        height: 55
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: de73badc3f7d78450800000000000000
-      internalID: 6091074463169460205
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: NormalHam_Falldownring1_5
-      rect:
-        serializedVersion: 2
-        x: 617
-        y: 371
-        width: 46
-        height: 44
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b1c9fa66b9196ed40800000000000000
-      internalID: 5613334082192645147
+      spriteID: f5130fed5f31d4ed9b22a3300c310263
+      internalID: -909648725
       vertices: []
       indices: 
       edges: []
@@ -276,7 +166,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 3a722512cfba641118c84c696e3f9a2d
     internalID: 0
     vertices: []
     indices: 
@@ -285,7 +175,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      NormalHam_Falldownring1_0: -909648725
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

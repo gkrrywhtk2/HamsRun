@@ -68,6 +68,8 @@ public class JumpScript : MonoBehaviour
         if(!isCharging)//차지중이 아니라면 정지
             yield break;
         isHolding = true; // 1초 후 true로 변경
+         anim.SetBool("Ready", true);
+        anim.SetBool("ReturnRun", false);
         jumpSliderAnim.SetBool("Charge", true);
     }
 
@@ -76,6 +78,7 @@ public class JumpScript : MonoBehaviour
 
         if(GameManager.instance.isPaused == true)
             return;
+        
         if (!isCharging)
         {
             Move();
@@ -117,14 +120,17 @@ public class JumpScript : MonoBehaviour
         isCharging = true;
         isJumping = true;
         jumpCharge = minJumpPower;
-         anim.SetBool("Ready", true);
-        anim.SetBool("ReturnRun", false);
+
+        // anim.SetBool("Ready", true); 점프 슬라이드와 함꼐 호출
+        //anim.SetBool("ReturnRun", false);
         //Debug.Log("Jump charging started!");
     }
 
     // UI 버튼용 점프 충전
     public void OnJumpCharge()
     {
+        if(GameManager.instance.hamster.nowDead == true)
+            return;
         
        if (isCharging)
         {
@@ -139,16 +145,20 @@ public class JumpScript : MonoBehaviour
     // UI 버튼용 점프 수행
     public void OnJumpPerform()
     {
+        if(GameManager.instance.hamster.nowDead == true)
+            return;
           if (isCharging )
         {
             isCharging = false;
             nowflying = true;
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpCharge); // 점프 수행
-            Debug.Log(jumpCharge);
+           // Debug.Log(jumpCharge);
             jumpCharge = 0f;
             silderCharge = 0f;
          // 점프 애니메이션 실행
            anim.SetBool("Ready", false);
+           anim.SetBool("ReturnRun", false);
+            anim.SetBool("Jump", true);
         }
         
     }
@@ -171,6 +181,8 @@ public class JumpScript : MonoBehaviour
     **/
 
     public void Glinding(){
+        if(GameManager.instance.hamster.nowDead == true)
+            return;
         if(nowflying == true){
             anim.SetBool("ReturnIdle", false);
             anim.SetBool("Glind", true);
@@ -214,6 +226,7 @@ private void FixedUpdate() {
             rb.gravityScale = 5;
                 if(automove == true){
                     anim.SetBool("ReturnRun", true);
+                    anim.SetBool("Jump", false);
                 }
                 else{
                      //anim.SetBool("ReturnIdle", true);
