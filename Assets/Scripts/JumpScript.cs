@@ -119,8 +119,7 @@ public class JumpScript : MonoBehaviour
         jumpCharge = minJumpPower;
          anim.SetBool("Ready", true);
         anim.SetBool("ReturnRun", false);
-         anim.SetBool("ReturnIdle", false);
-        Debug.Log("Jump charging started!");
+        //Debug.Log("Jump charging started!");
     }
 
     // UI 버튼용 점프 충전
@@ -155,6 +154,7 @@ public class JumpScript : MonoBehaviour
     }
    
 
+       /**자동 이동 삭제
        
     public void AutoMoveOnOff(){
         if(automove == true){
@@ -168,6 +168,7 @@ public class JumpScript : MonoBehaviour
              anim.SetBool("ReturnIdle", false);
         }
     }
+    **/
 
     public void Glinding(){
         if(nowflying == true){
@@ -199,7 +200,7 @@ private void FixedUpdate() {
 
         //Landing Platform
         if(rb.linearVelocity.y < 0){
-            Debug.Log("착지");
+            //Debug.Log("착지");
         Debug.DrawRay(rb.position, Vector3.down, new Color(0,1,0));
         RaycastHit2D ray = Physics2D.Raycast(rb.position, Vector3.down, 1.5f, LayerMask.GetMask("Block"));
 
@@ -215,7 +216,7 @@ private void FixedUpdate() {
                     anim.SetBool("ReturnRun", true);
                 }
                 else{
-                     anim.SetBool("ReturnIdle", true);
+                     //anim.SetBool("ReturnIdle", true);
                 }
 
             }

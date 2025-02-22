@@ -34,6 +34,7 @@ public class Hamster : MonoBehaviour
     }
 
     private void OnTriggerEnter2D(Collider2D other) {
+    
         if(other.gameObject.tag == "Coin"){
             GameManager.instance.coinsCounter++;
             other.gameObject.SetActive(false);
@@ -44,7 +45,8 @@ public class Hamster : MonoBehaviour
                 return;
 
             if(life <= 1){
-                GameManager.instance.GameOver();
+                anim.SetBool("Death", true);//사망 모션 연출
+                //GameManager.instance.GameOver(); 해당 코드는 애니메이션 이벤트 트리거
             }
             else{
                 StartCoroutine(Hit());
@@ -52,6 +54,9 @@ public class Hamster : MonoBehaviour
 
           
         }
+    }
+    public void CallDeathEvent(){
+            GameManager.instance.GameOver();
     }
 
     

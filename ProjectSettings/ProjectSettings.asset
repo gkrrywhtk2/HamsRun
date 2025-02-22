@@ -887,11 +887,11 @@ PlayerSettings:
   captureStartupLogs: {}
   activeInputHandler: 2
   windowsGamepadBackendHint: 0
-  cloudProjectId: f5435e3f-01f6-4b3a-80b0-524d71984c07
+  cloudProjectId: 1a82e200-7360-4545-8013-50525ba32aac
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: HamsRun (1)
-  organizationId: rlarkdgus8816
+  projectName: HamsRun
+  organizationId: rlatmdrl4512
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
   hmiLoadingImage: {fileID: 0}
