@@ -9,6 +9,7 @@ using NUnit.Framework;
 public class BackendManager : MonoBehaviour
 {
     BackendUserData userData = new BackendUserData();
+    public TMP_Text moblieLog;
 
 
     public TextMeshProUGUI coinText;
@@ -19,11 +20,14 @@ public class BackendManager : MonoBehaviour
         if (bro.IsSuccess())
         {
             Debug.Log("백엔드 초기화 성공 : " + bro);
+            moblieLog.text = "백엔드 초기화 성공 : " + bro;
+            
             AutoLogin();
         }
         else
         {
             Debug.Log("백엔드 초기화 실패 : " + bro);
+            moblieLog.text = "백엔드 초기화 실패 : " + bro;
         }
     }
 
@@ -33,10 +37,12 @@ public class BackendManager : MonoBehaviour
         if (bro.IsSuccess())
         {
             Debug.Log("자동 로그인 성공"); //statusCode : 201
+             moblieLog.text = "자동 로그인 성공 : ";
         }
         else
         {
             Debug.Log("자동 로그인 실패");
+             moblieLog.text = "자동 로그인 실패 : ";
         }
     }
 
@@ -46,10 +52,12 @@ public class BackendManager : MonoBehaviour
         if (bro.IsSuccess())
         {
             Debug.Log("게스트 로그인 성공 : " + bro);
+              moblieLog.text = "게스트 로그인 성공 : " + bro;
             InitUserData();
         }
         else
         {
+             moblieLog.text = "게스트 로그인 실패 : " + bro;
             Debug.Log("게스트 로그인 실패 : " + bro);
         }
     }
@@ -80,10 +88,12 @@ public class BackendManager : MonoBehaviour
         if (bro.IsSuccess())
         {
             Debug.Log("유저 게임 정보 삭제 완료");
+             moblieLog.text = "유저 게임 정보 삭제 완료";
         }
         else
         {
             Debug.Log("유저 게임 정보 삭제 실패");
+             moblieLog.text = "유저 게임 정보 삭제 실패";
         }
 
         Backend.BMember.DeleteGuestInfo(); //기기 로컬 데이터 삭제
