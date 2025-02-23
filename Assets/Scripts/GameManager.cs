@@ -4,9 +4,10 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using BackEnd;
+using Unity.Mathematics;
 
 
-    public class GameManager : MonoBehaviour
+public class GameManager : MonoBehaviour
     {
         public int coinsCounter = 0;
 
@@ -18,6 +19,7 @@ using BackEnd;
         public GameObject deathPlayerPrefab;
         public Text coinText;
         public Image[] Lifes;
+        public GameObject UIobjects;//여기에 UI 오브젝트 집어넣고, 게임시작시 한 번에 활성화
         //GameSetting
         public static GameManager instance;
         public BackendManager backendManager;
@@ -34,6 +36,7 @@ using BackEnd;
         public GameObject backGroundAnim;//물방울 
         public GameObject ChangeSceneEffect;//햄스터 얼빡
         public GameObject characterInfoUI;//햄스터 상세 정보UI
+        public GameObject pauseButtons;//일시정지 버튼 3개
 
 
         void Start()
@@ -79,6 +82,13 @@ using BackEnd;
         }
 
         public void StartSetting(){
+            StartCoroutine(CorutineStartSetting());
+        
+        }
+        IEnumerator CorutineStartSetting(){
+            ChangeSceneEffect.gameObject.SetActive(true);
+            yield return new WaitForSeconds(1);
+              UIobjects.gameObject.SetActive(true);
             backGroundAnim.gameObject.SetActive(false);
             startButton.gameObject.SetActive(false);
             player.life = 3;
@@ -87,10 +97,11 @@ using BackEnd;
             characterSelectUI.gameObject.SetActive(false);
             title.gameObject.SetActive(false);
         }
+       
 
         public void ReStart(){
             SceneManager.LoadScene(0);
-              Time.timeScale = 1;
+            Time.timeScale = 1;
             restartButton.gameObject.SetActive(false);
         }
         public void GameOver(){
@@ -127,14 +138,28 @@ using BackEnd;
         Time.timeScale = 0; // 게임 시간 정지
         backGround.gameObject.SetActive(true);
         isPaused = true;
+        pauseButtons.gameObject.SetActive(true);
     }
 
     public void ResumeGame()
     {
         Time.timeScale = 1; // 게임 시간 재개
-          backGround.gameObject.SetActive(false);
+        backGround.gameObject.SetActive(false);
+        pauseButtons.gameObject.SetActive(false);
         isPaused = false;
     }
+
+    public void ReturnTitle(){
+        StartCoroutine(CorutineReturnTitle());
+    }
+    IEnumerator CorutineReturnTitle(){
+        ChangeSceneEffect.gameObject.SetActive(true);
+        yield return new WaitForSecondsRealtime(1); 
+         ReStart();
+    }
+
+
+    
 
 
     
