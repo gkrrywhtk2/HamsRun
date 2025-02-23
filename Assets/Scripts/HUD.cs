@@ -4,8 +4,10 @@ using Platformer;
 
 public class HUD : MonoBehaviour
 {
-     public enum InfoType {Coin, Speed}
+     public enum InfoType {Coin, Speed, distanceRun}
     public InfoType type;
+    public Hamster hamster;
+    private Transform hamsterVec;
 
 
     private TMP_Text thisText;
@@ -14,6 +16,9 @@ public class HUD : MonoBehaviour
     private void Awake()
     {
         thisText = GetComponent<TMP_Text>();
+        hamster = FindAnyObjectByType<Hamster>();
+        hamsterVec = hamster.GetComponent<Transform>();
+        
     }
 
     private void Start()
@@ -30,7 +35,12 @@ public class HUD : MonoBehaviour
                 case InfoType.Speed:
             thisText.text = GameManager.instance.hamster.jump.moveSpeed.ToString();
                 break;
-      
+              case InfoType.distanceRun:
+              int offset = 7;//햄스터 초기위치값 보정
+              int distance = Mathf.FloorToInt(hamsterVec.transform.position.x)+ offset; // 자연수 변환
+              thisText.text = string.Format("{0:N0}M", distance); // 쉼표 추가 및 M 붙이기
+                  break;
+
         }
     }
 }

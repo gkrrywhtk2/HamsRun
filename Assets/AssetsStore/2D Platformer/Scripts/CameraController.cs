@@ -28,7 +28,10 @@ namespace Platformer
                 transform.position = new Vector3(player.position.x + offset.x, player.position.y + offset.y, transform.position.z);
             }
         }
+
+        /**
         void Update () {
+        이전버전
             if (player)
             {
                 int currentX = Mathf.RoundToInt(player.position.x);
@@ -48,6 +51,33 @@ namespace Platformer
                 transform.position = currentPosition;
             }
         }
+        **/
+        void Update () {
+    if (player)
+    {
+        int currentX = Mathf.RoundToInt(player.position.x);
+        if (currentX > lastX) faceLeft = false; 
+        else if (currentX < lastX) faceLeft = true;
+        lastX = Mathf.RoundToInt(player.position.x);
+
+        Vector3 target;
+        float fixedY = transform.position.y; // 현재 y 위치를 고정
+        if (faceLeft)
+        {
+            target = new Vector3(player.position.x - offset.x, fixedY, transform.position.z);
+        }
+        else
+        {
+            target = new Vector3(player.position.x + offset.x, fixedY, transform.position.z);
+        }
+
+        Vector3 currentPosition = Vector3.Lerp(transform.position, target, damping * Time.deltaTime);
+        transform.position = currentPosition;
     }
+}
+
+
+    }
+    
 }
 
