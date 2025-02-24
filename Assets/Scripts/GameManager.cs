@@ -1,10 +1,7 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
-using BackEnd;
-using Unity.Mathematics;
 
 
 public class GameManager : MonoBehaviour
@@ -20,9 +17,12 @@ public class GameManager : MonoBehaviour
         public Text coinText;
         public Image[] Lifes;
         public GameObject UIobjects;//여기에 UI 오브젝트 집어넣고, 게임시작시 한 번에 활성화
+        public GameObject[] platforms;//햄스터 발판 
+        public GameObject[] backGrounds;//뒷 배경
         //GameSetting
         public static GameManager instance;
         public BackendManager backendManager;
+        public DataManager dataManager;
         public bool isPlay;
          [Header("#ManagerConnect")]
     public ObjectPooling poolManager;//오브젝트 풀링
@@ -37,6 +37,7 @@ public class GameManager : MonoBehaviour
         public GameObject ChangeSceneEffect;//햄스터 얼빡
         public GameObject characterInfoUI;//햄스터 상세 정보UI
         public GameObject pauseButtons;//일시정지 버튼 3개
+        public GameObject resumeButton;//계속 이어가기 버튼
 
 
         void Start()
@@ -88,6 +89,7 @@ public class GameManager : MonoBehaviour
         IEnumerator CorutineStartSetting(){
             ChangeSceneEffect.gameObject.SetActive(true);
             yield return new WaitForSeconds(1);
+            isPlay = true;
               UIobjects.gameObject.SetActive(true);
             backGroundAnim.gameObject.SetActive(false);
             startButton.gameObject.SetActive(false);
@@ -104,11 +106,15 @@ public class GameManager : MonoBehaviour
             Time.timeScale = 1;
             restartButton.gameObject.SetActive(false);
         }
+
         public void GameOver(){
             restartButton.gameObject.SetActive(true);
             Time.timeScale = 0; // 게임 시간 정지
             backGround.gameObject.SetActive(true);
             isPaused = true;
+            isPlay = false;
+            float distance = GameManager.instance.hamster.distance;
+            GameManager.instance.dataManager.CheakBestScore(distance);//Data메니져에서 최고기록 계산
         }
 
         public void ShowCharacterInfo(){
@@ -158,7 +164,43 @@ public class GameManager : MonoBehaviour
          ReStart();
     }
 
+    public void RetrySetting(){
+        StartCoroutine(CorutineRetrySetting());
+    }
+    IEnumerator CorutineRetrySetting(){
+        ChangeSceneEffect.gameObject.SetActive(true);
+        yield return new WaitForSecondsRealtime(1f); 
+         
+         //초기 데이터 세팅
+        pauseButtons.gameObject.SetActive(false);
+        backGround.gameObject.SetActive(false);//어두운 배경 해제
+        instance.hamster.jump.moveSpeed = 10;//오리진 스피드
+        instance.hamster.life = 3;
+        instance.hamster.LifeCheak();
+        coinsCounter = 0;
 
+
+        //플랫폼 초기 세팅
+        for(int i = 0; i <platforms.Length; i++){
+            platforms[i].GetComponent<Repostiton>().enabled = false;//세팅중 비활성화
+            backGrounds[i].GetComponent<Repostiton>().enabled = false;//세팅중 비활성화
+        }
+
+        for(int i = 0; i <platforms.Length; i++){
+            platforms[i].transform.position = new Vector3(i * 35, 0, 0);//플랫폼 초기값 세팅
+             backGrounds[i].transform.position = new Vector3(i * 125, 0, 0);//플랫폼 초기값 세팅
+        }
+         instance.hamster.transform.position = new Vector3(-6.5f,0,0);
+         Time.timeScale = 1; //
+         isPaused = false;//일시정지 해제
+          yield return new WaitForSecondsRealtime(1f); 
+          for(int i = 0; i <platforms.Length; i++){
+            platforms[i].GetComponent<Repostiton>().enabled = true;//세팅후 활성화
+            backGrounds[i].GetComponent<Repostiton>().enabled = true;//세팅후 활성화
+        }
+    
+        
+    }
     
 
 

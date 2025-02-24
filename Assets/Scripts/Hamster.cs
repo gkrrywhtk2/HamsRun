@@ -15,6 +15,7 @@ public class Hamster : MonoBehaviour
     private bool nowHit;//true일때 무적
     CapsuleCollider2D col;
     public GameObject fallDownStar;//머리위에 별 빙글빙글, 해당 애니메이션 트리거에 gameover 메소드 있음
+    public int distance;//이번판 달린거리
     //Info
 
     public int life;
@@ -35,6 +36,14 @@ public class Hamster : MonoBehaviour
     {
     
 
+    }
+    public void LateUpdate()
+    {
+        if (GameManager.instance.isPlay != true)
+            return;
+            
+         int offset = 7;//보정값 
+         distance = Mathf.FloorToInt(transform.position.x)+ offset; // 자연수 변환
     }
 
     private void OnTriggerEnter2D(Collider2D other) {
