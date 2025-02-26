@@ -46,12 +46,19 @@ public class GameManager : MonoBehaviour
             instance = this;
             Application.targetFrameRate = 90;
             gameShadow.gameObject.SetActive(false);
-        }  
-        public void StartButton(){
-                 StartSetting();
+        }
+
+    void Awake()
+    {
+        AudioManager.Instance.PlayBgm(true);    
+    }
+    public void StartButton(){
+            AudioManager.Instance.PlaySfx(AudioManager.Sfx.button);//버튼클릭
+            StartSetting();
         }
 
         public void ShowCharacterSeletedUI(){
+             AudioManager.Instance.PlaySfx(AudioManager.Sfx.button);//버튼클릭
            StartCoroutine(ShowCharacterSeletedUI_Corutine());
         }
         IEnumerator ShowCharacterSeletedUI_Corutine(){
@@ -64,6 +71,7 @@ public class GameManager : MonoBehaviour
            
         }
         public void RetrunMainScene(){
+            AudioManager.Instance.PlaySfx(AudioManager.Sfx.button);//버튼클릭
           StartCoroutine(RetrunMainScene_Corutine());
 
 
@@ -83,12 +91,14 @@ public class GameManager : MonoBehaviour
         }
 
         public void StartSetting(){
+            
             StartCoroutine(CorutineStartSetting());
         
         }
         IEnumerator CorutineStartSetting(){
             ChangeSceneEffect.gameObject.SetActive(true);
             yield return new WaitForSeconds(1);
+            AudioManager.Instance.PlayBgm(true);//배경음
             isPlay = true;
               UIobjects.gameObject.SetActive(true);
             backGroundAnim.gameObject.SetActive(false);
@@ -98,6 +108,9 @@ public class GameManager : MonoBehaviour
             isPaused = false;
             characterSelectUI.gameObject.SetActive(false);
             title.gameObject.SetActive(false);
+
+            //사운드 세팅
+             
         }
        
 
@@ -108,6 +121,9 @@ public class GameManager : MonoBehaviour
         }
 
         public void GameOver(){
+            AudioManager.Instance.PlaySfx(AudioManager.Sfx.gameOver);
+
+
             restartButton.gameObject.SetActive(true);
             Time.timeScale = 0; // 게임 시간 정지
             backGround.gameObject.SetActive(true);
@@ -119,11 +135,13 @@ public class GameManager : MonoBehaviour
 
         public void ShowCharacterInfo(){
             characterInfoUI.gameObject.SetActive(true);
+            AudioManager.Instance.PlaySfx(AudioManager.Sfx.button);
 
         }
 
         public void HideCharacterInfo(){
               characterInfoUI.gameObject.SetActive(false);
+               AudioManager.Instance.PlaySfx(AudioManager.Sfx.button);
         }
 
         public void TogglePause()
@@ -145,31 +163,37 @@ public class GameManager : MonoBehaviour
         backGround.gameObject.SetActive(true);
         isPaused = true;
         pauseButtons.gameObject.SetActive(true);
+        AudioManager.Instance.PauseBgm(true);//사운드 일시정지, 시간에 적용이 되나 테스트 필요
     }
 
     public void ResumeGame()
     {
         Time.timeScale = 1; // 게임 시간 재개
+        AudioManager.Instance.PlaySfx(AudioManager.Sfx.button);
         backGround.gameObject.SetActive(false);
         pauseButtons.gameObject.SetActive(false);
         isPaused = false;
+        AudioManager.Instance.PauseBgm(false);//false is play
     }
 
     public void ReturnTitle(){
         StartCoroutine(CorutineReturnTitle());
     }
     IEnumerator CorutineReturnTitle(){
+        AudioManager.Instance.PlaySfx(AudioManager.Sfx.button);
         ChangeSceneEffect.gameObject.SetActive(true);
         yield return new WaitForSecondsRealtime(1); 
          ReStart();
     }
 
     public void RetrySetting(){
+         AudioManager.Instance.PlaySfx(AudioManager.Sfx.button);
         StartCoroutine(CorutineRetrySetting());
     }
     IEnumerator CorutineRetrySetting(){
         ChangeSceneEffect.gameObject.SetActive(true);
         yield return new WaitForSecondsRealtime(1f); 
+          AudioManager.Instance.PlayBgm(true);//배경음
          
          //초기 데이터 세팅
         pauseButtons.gameObject.SetActive(false);

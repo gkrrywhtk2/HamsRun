@@ -49,6 +49,7 @@ public class JumpScript : MonoBehaviour
     {
         // 코루틴 시작 (1초 후 isHolding = true)
         holdCoroutine = StartCoroutine(HoldRoutine());
+       
     }
 
     public void SliderOFF()
@@ -71,6 +72,7 @@ public class JumpScript : MonoBehaviour
          anim.SetBool("Ready", true);
         anim.SetBool("ReturnRun", false);
         jumpSliderAnim.SetBool("Charge", true);
+         AudioManager.Instance.PlaySfx(AudioManager.Sfx.jumpCharge);
     }
 
     private void Update()
@@ -159,6 +161,7 @@ public class JumpScript : MonoBehaviour
            anim.SetBool("Ready", false);
            anim.SetBool("ReturnRun", false);
             anim.SetBool("Jump", true);
+             AudioManager.Instance.PlaySfx(AudioManager.Sfx.jump);
         }
         
     }
