@@ -119,6 +119,8 @@ public class JumpScript : MonoBehaviour
     {
         if(isJumping)
             return;
+        if(nowflying == true)
+            return;
         isCharging = true;
         isJumping = true;
         jumpCharge = minJumpPower;
@@ -149,8 +151,8 @@ public class JumpScript : MonoBehaviour
     {
         if(GameManager.instance.hamster.nowDead == true)
             return;
-          if (isCharging )
-        {
+         // if(isCharging )
+      // {
             isCharging = false;
             nowflying = true;
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpCharge); // 점프 수행
@@ -162,7 +164,7 @@ public class JumpScript : MonoBehaviour
            anim.SetBool("ReturnRun", false);
             anim.SetBool("Jump", true);
              AudioManager.Instance.PlaySfx(AudioManager.Sfx.jump);
-        }
+      //  }
         
     }
    

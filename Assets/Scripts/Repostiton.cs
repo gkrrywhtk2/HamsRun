@@ -18,12 +18,12 @@ private void OnTriggerExit2D(Collider2D collison) {
         switch(thisOject){
             case item.platform:
                 
-              transform.Translate(Vector3.right * 140);
-              Debug.Log(gameObject.name +  "140 이동");
+              transform.Translate(Vector3.right * 224);
+              Debug.Log(gameObject.name +  "224 이동");
             break;
 
             case item.background:
-             transform.Translate(Vector3.right * 500);
+             transform.Translate(Vector3.right * 448);
             break;
         }
         

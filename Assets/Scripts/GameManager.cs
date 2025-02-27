@@ -23,6 +23,8 @@ public class GameManager : MonoBehaviour
         public static GameManager instance;
         public BackendManager backendManager;
         public DataManager dataManager;
+        public backgroundPolling backgroundPolling;
+        public BackGroundObjectManager backGroundObjectManager;
         public bool isPlay;
          [Header("#ManagerConnect")]
     public ObjectPooling poolManager;//오브젝트 풀링
@@ -108,6 +110,7 @@ public class GameManager : MonoBehaviour
             isPaused = false;
             characterSelectUI.gameObject.SetActive(false);
             title.gameObject.SetActive(false);
+            backGroundObjectManager.CreateCloud();//구름 오브젝트 생성
 
             //사운드 세팅
              
@@ -121,9 +124,8 @@ public class GameManager : MonoBehaviour
         }
 
         public void GameOver(){
+            backGroundObjectManager.StopCloudCreation();//구름 오브젝트 생성 중지
             AudioManager.Instance.PlaySfx(AudioManager.Sfx.gameOver);
-
-
             restartButton.gameObject.SetActive(true);
             Time.timeScale = 0; // 게임 시간 정지
             backGround.gameObject.SetActive(true);
@@ -160,6 +162,7 @@ public class GameManager : MonoBehaviour
     {
 
         Time.timeScale = 0; // 게임 시간 정지
+        backGroundObjectManager.StopCloudCreation();//구름 오브젝트 생성 중지
         backGround.gameObject.SetActive(true);
         isPaused = true;
         pauseButtons.gameObject.SetActive(true);
@@ -169,6 +172,7 @@ public class GameManager : MonoBehaviour
     public void ResumeGame()
     {
         Time.timeScale = 1; // 게임 시간 재개
+        backGroundObjectManager.CreateCloud();//구름 오브젝트 생성
         AudioManager.Instance.PlaySfx(AudioManager.Sfx.button);
         backGround.gameObject.SetActive(false);
         pauseButtons.gameObject.SetActive(false);
@@ -180,6 +184,7 @@ public class GameManager : MonoBehaviour
         StartCoroutine(CorutineReturnTitle());
     }
     IEnumerator CorutineReturnTitle(){
+         backGroundObjectManager.StopCloudCreation();//구름 오브젝트 생성
         AudioManager.Instance.PlaySfx(AudioManager.Sfx.button);
         ChangeSceneEffect.gameObject.SetActive(true);
         yield return new WaitForSecondsRealtime(1); 
@@ -194,6 +199,7 @@ public class GameManager : MonoBehaviour
         ChangeSceneEffect.gameObject.SetActive(true);
         yield return new WaitForSecondsRealtime(1f); 
           AudioManager.Instance.PlayBgm(true);//배경음
+           backGroundObjectManager.CreateCloud();//구름 오브젝트 생성
          
          //초기 데이터 세팅
         pauseButtons.gameObject.SetActive(false);
