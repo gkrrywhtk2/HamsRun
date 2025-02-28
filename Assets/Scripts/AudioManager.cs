@@ -11,7 +11,7 @@ public class AudioManager : MonoBehaviour
     public AudioClip[] sfxClips;
     public float sfxVolume;
     public int channels;
-    AudioSource[] sfxPlayers;
+    public AudioSource[] sfxPlayers;
     int channelIndex;
     public enum Sfx{button, jumpCharge, jump, col, getCombo, getSeed, down, dead, gameOver}
     public void Awake()
@@ -55,8 +55,12 @@ public class AudioManager : MonoBehaviour
         bgmPlayer.Play();
        }
     }
+    public void PlaySfx(Sfx sfx)
+{
+    PlaySfx(sfx, 0.1f); // 기본 볼륨을 1.0f로 설정
+}
 
-    public void PlaySfx(Sfx sfx){
+    public void PlaySfx(Sfx sfx, float volume){
 
         for(int index = 0;index < sfxPlayers.Length; index++){
         int loopIndex = (index + channelIndex) % sfxPlayers.Length;

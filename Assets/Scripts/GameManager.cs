@@ -6,7 +6,8 @@ using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
     {
-        public int coinsCounter = 0;
+        public Camera mainCamera;
+        public int seedCounter = 0;
 
         public GameObject playerGameObject;
         public GameObject restartButton;
@@ -28,6 +29,8 @@ public class GameManager : MonoBehaviour
         public bool isPlay;
          [Header("#ManagerConnect")]
     public ObjectPooling poolManager;//오브젝트 풀링
+    public MapPooling mapPooling;//맵 풀링
+    public MapManager mapManager;//맵 관리
     public Hamster player;
       [Header("#UI Object")]
       public GameObject startButton;//게임시작 버튼
@@ -48,16 +51,63 @@ public class GameManager : MonoBehaviour
             instance = this;
             Application.targetFrameRate = 90;
             gameShadow.gameObject.SetActive(false);
+            hamster.GetComponent<Rigidbody2D>().gravityScale = 0;
         }
 
     void Awake()
     {
         AudioManager.Instance.PlayBgm(true);    
     }
-    public void StartButton(){
-            AudioManager.Instance.PlaySfx(AudioManager.Sfx.button);//버튼클릭
-            StartSetting();
-        }
+       private bool isSetting = false; // 코루틴 실행 여부 확인 변수
+
+public void StartButton()
+{
+    if (isSetting) return; // 이미 실행 중이면 중복 실행 방지
+
+    isSetting = true; // 실행 중 플래그 설정
+    AudioManager.Instance.PlaySfx(AudioManager.Sfx.button); // 버튼 클릭 사운드
+    StartCoroutine(CorutineStartSetting());
+}
+
+IEnumerator CorutineStartSetting()
+{
+
+    Time.timeScale = 1; // 게임 시간 재개
+   
+     hamster.GetComponent<Rigidbody2D>().gravityScale = 0;
+    ChangeSceneEffect.gameObject.SetActive(true);
+    yield return new WaitForSeconds(1);
+      mainCamera.transform.position = new Vector3(0, 0, -10 );
+
+    instance.mapManager.FirstMapSetting();
+    instance.mapManager.FirstBackroundSetting();
+    AudioManager.Instance.PlayBgm(true); // 배경음
+
+    isPlay = true;
+    UIobjects.gameObject.SetActive(true);
+    backGroundAnim.gameObject.SetActive(false);
+    startButton.gameObject.SetActive(false);
+    player.life = 3;
+    player.LifeCheak();
+    isPaused = false;
+    characterSelectUI.gameObject.SetActive(false);
+    title.gameObject.SetActive(false);
+    backGroundObjectManager.CreateCloud(); // 구름 오브젝트 생성
+
+    // 초기 데이터 세팅
+    instance.hamster.HamsterFirstSetting();
+    pauseButtons.gameObject.SetActive(false);
+    backGround.gameObject.SetActive(false); // 어두운 배경 해제
+    instance.hamster.jump.moveSpeed = 10; // 오리지널 스피드
+    instance.hamster.life = 3;
+    instance.hamster.LifeCheak();
+    seedCounter = 0;
+    hamster.transform.position = new Vector3(-6.5f, 4, 0); // 햄스터 위치 조정
+    hamster.GetComponent<Rigidbody2D>().gravityScale = 5;
+
+    isSetting = false; // 코루틴이 종료되었으므로 다시 실행 가능
+}
+
 
         public void ShowCharacterSeletedUI(){
              AudioManager.Instance.PlaySfx(AudioManager.Sfx.button);//버튼클릭
@@ -91,31 +141,6 @@ public class GameManager : MonoBehaviour
             
 
         }
-
-        public void StartSetting(){
-            
-            StartCoroutine(CorutineStartSetting());
-        
-        }
-        IEnumerator CorutineStartSetting(){
-            ChangeSceneEffect.gameObject.SetActive(true);
-            yield return new WaitForSeconds(1);
-            AudioManager.Instance.PlayBgm(true);//배경음
-            isPlay = true;
-              UIobjects.gameObject.SetActive(true);
-            backGroundAnim.gameObject.SetActive(false);
-            startButton.gameObject.SetActive(false);
-            player.life = 3;
-            player.LifeCheak();
-            isPaused = false;
-            characterSelectUI.gameObject.SetActive(false);
-            title.gameObject.SetActive(false);
-            backGroundObjectManager.CreateCloud();//구름 오브젝트 생성
-
-            //사운드 세팅
-             
-        }
-       
 
         public void ReStart(){
             SceneManager.LoadScene(0);
@@ -193,7 +218,7 @@ public class GameManager : MonoBehaviour
 
     public void RetrySetting(){
          AudioManager.Instance.PlaySfx(AudioManager.Sfx.button);
-        StartCoroutine(CorutineRetrySetting());
+      //  StartCoroutine(CorutineRetrySetting());
     }
     IEnumerator CorutineRetrySetting(){
         ChangeSceneEffect.gameObject.SetActive(true);
@@ -207,7 +232,7 @@ public class GameManager : MonoBehaviour
         instance.hamster.jump.moveSpeed = 10;//오리진 스피드
         instance.hamster.life = 3;
         instance.hamster.LifeCheak();
-        coinsCounter = 0;
+        seedCounter = 0;
 
 
         //플랫폼 초기 세팅

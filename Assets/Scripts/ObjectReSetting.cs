@@ -43,7 +43,7 @@ private void Awake()
         if (GameManager.instance.isPaused)
             return; // 일시 정지 상태에서는 실행 안 함
 
-        if (!collision.CompareTag("Area"))
+        if (!collision.CompareTag("Area") )
             return; // 트리거를 벗어난 것이 "Area" 태그가 아니면 리턴
 
         switch (thisObject)
@@ -62,6 +62,21 @@ private void Awake()
 
             case Item.ComboCoint:
                 coin.SetActive(true);
+            break;
+        }
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision ){
+        if (!collision.CompareTag("Area_Back") )
+            return; // 트리거를 벗어난 것이 "Area_Back" 태그가 아니면 리턴
+        if (!enabled) return; // 비활성화된 경우 즉시 리턴
+
+            switch (thisObject)
+        {
+            case Item.ComboCoint:
+    
+                GameManager.instance.hamster.nowComboCount = 0;
+                GameManager.instance.hamster.comboText.text = "";
             break;
         }
     }

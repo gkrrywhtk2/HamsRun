@@ -17,8 +17,7 @@ private void OnTriggerExit2D(Collider2D collison) {
 
         switch(thisOject){
             case item.platform:
-                
-              transform.Translate(Vector3.right * 224);
+              GameManager.instance.mapManager.BasicMapSetting();
               Debug.Log(gameObject.name +  "224 이동");
             break;
 

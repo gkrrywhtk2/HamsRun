@@ -122,7 +122,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   thisObject: 1
   seeds: []
-  coin: {fileID: 0}
+  coin: {fileID: 8545996481608650719}
 --- !u!1 &8545996481608650719
 GameObject:
   m_ObjectHideFlags: 0

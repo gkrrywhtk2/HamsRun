@@ -121,6 +121,8 @@ public class JumpScript : MonoBehaviour
             return;
         if(nowflying == true)
             return;
+        if(GameManager.instance.hamster.nowHit == true)
+            return;
         isCharging = true;
         isJumping = true;
         jumpCharge = minJumpPower;
@@ -150,6 +152,10 @@ public class JumpScript : MonoBehaviour
     public void OnJumpPerform()
     {
         if(GameManager.instance.hamster.nowDead == true)
+            return;
+        if(nowflying == true)
+            return;
+        if(GameManager.instance.hamster.nowHit == true)
             return;
          // if(isCharging )
       // {

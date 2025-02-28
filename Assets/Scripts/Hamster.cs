@@ -12,10 +12,15 @@ public class Hamster : MonoBehaviour
     public Transform coinPoint;
     SpriteRenderer spr;
     public JumpScript jump;
-    private bool nowHit;//true일때 무적
+    public bool nowHit;//true일때 무적, 점프 불가
     CapsuleCollider2D col;
     public GameObject fallDownStar;//머리위에 별 빙글빙글, 해당 애니메이션 트리거에 gameover 메소드 있음
     public int distance;//이번판 달린거리
+    public int nowComboCount;
+    public int maxComboCount;
+    public TMP_Text comboText;
+    public Animator comboText_Anim;
+    
     //Info
 
     public int life;
@@ -31,11 +36,11 @@ public class Hamster : MonoBehaviour
         jump = GetComponent<JumpScript>();
 
     }
-
-    void Update()
-    {
-    
-
+    public void HamsterFirstSetting(){
+        //GameStart함수에서 실행, 햄스터 오브젝트와 관련된 초기 설정값을 여기에 넣어두자
+        nowComboCount = 0;
+        maxComboCount = 0;
+        comboText.text = "";
     }
     public void LateUpdate()
     {
@@ -44,18 +49,34 @@ public class Hamster : MonoBehaviour
             
          int offset = 7;//보정값 
          distance = Mathf.FloorToInt(transform.position.x)+ offset; // 자연수 변환
+         FallCheak();
     }
 
     private void OnTriggerEnter2D(Collider2D other) {
     
-        if(other.gameObject.tag == "Coin"){
-            GameManager.instance.coinsCounter++;
-             AudioManager.Instance.PlaySfx(AudioManager.Sfx.getCombo);
-            other.gameObject.SetActive(false);
+        if (other.gameObject.tag == "Coin")
+    {
+          AudioManager.Instance.PlaySfx(AudioManager.Sfx.getCombo);
+        nowComboCount++; // 현재 콤보 증가
+        comboText.text = nowComboCount + "Combo!";
+        comboText_Anim.SetTrigger("Up");
+          // 🔹 현재 콤보가 기존 최대 콤보보다 크면 업데이트
+        if (nowComboCount > maxComboCount)
+        {
+            maxComboCount = nowComboCount; // 최고 콤보 갱신
         }
+        if(other.transform.parent != null){
+            other.transform.parent.gameObject.SetActive(false);
+        }
+
+      
+        
+    }
+
         if(other.gameObject.tag == "Seed"){
-           // GameManager.instance.coinsCounter++;
-             AudioManager.Instance.PlaySfx(AudioManager.Sfx.getSeed);
+              GameManager.instance.seedCounter++;
+              AudioManager.Instance.PlaySfx(AudioManager.Sfx.getSeed, 0.2f);
+              // 게임 시작 시 특정 효과음 볼륨 설정
             other.gameObject.SetActive(false);
         }
 
@@ -101,6 +122,10 @@ public class Hamster : MonoBehaviour
         //피격 상태ON
         nowHit = true;
 
+        //콤보 삭제
+        nowComboCount = 0;
+        comboText.text = "";
+
         //속도 일시적 하락
         float originspeed = jump.moveSpeed;
         jump.moveSpeed = 4;
@@ -119,9 +144,13 @@ public class Hamster : MonoBehaviour
          // 투명도 변경
         Color originalColor = spr.color;
         spr.color = new Color(originalColor.r, originalColor.g, originalColor.b, 0.5f);
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(0.5f);
 
-        jump.moveSpeed = originspeed;
+        if(nowDead != true){
+            jump.moveSpeed = originspeed;
+        }
+
+      
         spr.color = originalColor;
         nowHit = false;
     }
@@ -155,6 +184,12 @@ public class Hamster : MonoBehaviour
         }
 
 
+    }
+    public void FallCheak(){
+        if(transform.position.y < -30){
+              AudioManager.Instance.PlaySfx(AudioManager.Sfx.down);
+            GameManager.instance.GameOver();
+        }
     }
    
 }

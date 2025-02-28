@@ -1,3 +1,5 @@
+/**
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -17,21 +19,22 @@ namespace Platformer
         private bool isGrounded;
         public Transform groundCheck;
 
-        private Rigidbody2D rigidbody;
+       // private Rigidbody2D rigidbody;
         private Animator animator;
         private GameManager gameManager;
 
         void Start()
         {
-            rigidbody = GetComponent<Rigidbody2D>();
-            animator = GetComponent<Animator>();
-            gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
+           // rigidbody = GetComponent<Rigidbody2D>();
+          //  animator = GetComponent<Animator>();
+         //   gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
         }
 
         private void FixedUpdate()
         {
-            CheckGround();
+            //CheckGround();
         }
+        /**
 
         void Update()
         {
@@ -48,7 +51,7 @@ namespace Platformer
             }
             if(Input.GetKeyDown(KeyCode.Space) && isGrounded )
             {
-                rigidbody.AddForce(transform.up * jumpForce, ForceMode2D.Impulse);
+               // rigidbody.AddForce(transform.up * jumpForce, ForceMode2D.Impulse);
             }
             if (!isGrounded)animator.SetInteger("playerState", 2); // Turn on jump animation
 
@@ -92,9 +95,10 @@ namespace Platformer
         {
             if (other.gameObject.tag == "Coin")
             {
-                gameManager.coinsCounter += 1;
-                Destroy(other.gameObject);
+                //gameManager.coinsCounter += 1;
+               // Destroy(other.gameObject);
             }
         }
     }
-}
+    **/
+    
