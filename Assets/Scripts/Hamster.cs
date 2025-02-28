@@ -53,6 +53,11 @@ public class Hamster : MonoBehaviour
              AudioManager.Instance.PlaySfx(AudioManager.Sfx.getCombo);
             other.gameObject.SetActive(false);
         }
+        if(other.gameObject.tag == "Seed"){
+           // GameManager.instance.coinsCounter++;
+             AudioManager.Instance.PlaySfx(AudioManager.Sfx.getSeed);
+            other.gameObject.SetActive(false);
+        }
 
         if(other.gameObject.tag == "Enemy"){
             if(nowHit == true)

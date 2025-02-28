@@ -25,6 +25,8 @@ private void OnTriggerExit2D(Collider2D collison) {
             case item.background:
              transform.Translate(Vector3.right * 448);
             break;
+
+
         }
         
 }

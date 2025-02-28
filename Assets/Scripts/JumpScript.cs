@@ -89,7 +89,7 @@ public class JumpScript : MonoBehaviour
             OnJumpCharge();
         }
     GlindGravty();
-    MakeCoin();
+   // MakeCoin();
     
     }
 
