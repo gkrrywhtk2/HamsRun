@@ -39,6 +39,9 @@ public class Hamster : MonoBehaviour
     }
     public void HamsterFirstSetting(){
         //GameStart함수에서 실행, 햄스터 오브젝트와 관련된 초기 설정값을 여기에 넣어두자
+        fallDownStar.gameObject.SetActive(false);
+        anim.SetBool("Ready", false);
+        anim.SetBool("Revive", true);
         nowDead = false;
         nowComboCount = 0;
         maxComboCount = 0;
@@ -90,10 +93,10 @@ public class Hamster : MonoBehaviour
                 return;
 
             if(life <= 1){
+                DeathSetting();
                 StartCoroutine(Hit());
                 anim.SetTrigger("Death");//햄스터 기절 모션 연출
-                 AudioManager.Instance.PlaySfx(AudioManager.Sfx.dead);
-                //DeathSetting();
+                AudioManager.Instance.PlaySfx(AudioManager.Sfx.dead);
                 //GameManager.instance.GameOver(); 해당 코드는 애니메이션 이벤트 트리거
             }
             else{
@@ -105,14 +108,13 @@ public class Hamster : MonoBehaviour
     }
     public void DeathSetting(){
          //캐릭터가 사망했을경우, trigger의 사이즈를 조정 -> 기절 연출이 땅에 붙게끔 조정
-
-       
          // Offset 변경
              nowDead = true;//기절시 점프 막아두기
-            col.offset = new Vector2(0f, 0.5f);
+              anim.SetBool("Revive", false);
+           // col.offset = new Vector2(0f, 0.5f);
 
             // Size 변경
-            col.size = new Vector2(1f, 4.5f); 
+           // col.size = new Vector2(1f, 4.5f); 
 
             GameManager.instance.hamster.jump.moveSpeed = 0;//이동 정지
             fallDownStar.gameObject.SetActive(true);
