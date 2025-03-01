@@ -18,6 +18,7 @@ public class Hamster : MonoBehaviour
     public int distance;//이번판 달린거리
     public int nowComboCount;
     public int maxComboCount;
+    public int totalComboCount;
     public TMP_Text comboText;
     public Animator comboText_Anim;
     
@@ -38,8 +39,10 @@ public class Hamster : MonoBehaviour
     }
     public void HamsterFirstSetting(){
         //GameStart함수에서 실행, 햄스터 오브젝트와 관련된 초기 설정값을 여기에 넣어두자
+        nowDead = false;
         nowComboCount = 0;
         maxComboCount = 0;
+        totalComboCount = 0;
         comboText.text = "";
     }
     public void LateUpdate()
@@ -65,6 +68,8 @@ public class Hamster : MonoBehaviour
         {
             maxComboCount = nowComboCount; // 최고 콤보 갱신
         }
+
+        totalComboCount++; //관계 없이 총 콤보수는 증가
         if(other.transform.parent != null){
             other.transform.parent.gameObject.SetActive(false);
         }

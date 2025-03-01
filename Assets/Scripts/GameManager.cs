@@ -35,6 +35,7 @@ public class GameManager : MonoBehaviour
       [Header("#UI Object")]
       public GameObject startButton;//게임시작 버튼
       public GameObject title;//타이틀
+      public GameObject logo;//햄스런 로고
       public GameObject characterSelectUI;//햄스터 선택창
       public GameObject characterSelectUI_BackGround;//햄스터 선택창 백그라운드
       public GameObject gameShadow;//햄스터의 자식 오브젝트 게임 시작시 검은색 화면으로 화면 가려줌
@@ -44,6 +45,7 @@ public class GameManager : MonoBehaviour
         public GameObject pauseButtons;//일시정지 버튼 3개
         public GameObject resumeButton;//계속 이어가기 버튼
 
+public GameOverUI gameoverUI;//게임 오버 UI 창
 
         void Start()
         {
@@ -73,7 +75,7 @@ IEnumerator CorutineStartSetting()
 {
 
     Time.timeScale = 1; // 게임 시간 재개
-   
+   gameoverUI.gameObject.SetActive(false);
      hamster.GetComponent<Rigidbody2D>().gravityScale = 0;
     ChangeSceneEffect.gameObject.SetActive(true);
     yield return new WaitForSeconds(1);
@@ -93,6 +95,7 @@ IEnumerator CorutineStartSetting()
     characterSelectUI.gameObject.SetActive(false);
     title.gameObject.SetActive(false);
     backGroundObjectManager.CreateCloud(); // 구름 오브젝트 생성
+    
 
     // 초기 데이터 세팅
     instance.hamster.HamsterFirstSetting();
@@ -117,6 +120,7 @@ IEnumerator CorutineStartSetting()
              //타이틀 화면에서 게임시작 누르면 캐릭터 선택창으로 넘어가는 함수
               ChangeSceneEffect.gameObject.SetActive(true);
               yield return new WaitForSeconds(1);//1초 뒤 활성화
+             // logo.gameObject.SetActive(false);//로고 비활성화
             backGroundAnim.gameObject.SetActive(true);
             characterSelectUI.gameObject.SetActive(true);
             characterSelectUI_BackGround.gameObject.SetActive(true);
@@ -145,19 +149,23 @@ IEnumerator CorutineStartSetting()
         public void ReStart(){
             SceneManager.LoadScene(0);
             Time.timeScale = 1;
+            //logo.gameObject.SetActive(true);//로고 활성화
             restartButton.gameObject.SetActive(false);
         }
 
         public void GameOver(){
+            
             backGroundObjectManager.StopCloudCreation();//구름 오브젝트 생성 중지
             AudioManager.Instance.PlaySfx(AudioManager.Sfx.gameOver);
-            restartButton.gameObject.SetActive(true);
+            //restartButton.gameObject.SetActive(true);
             Time.timeScale = 0; // 게임 시간 정지
-            backGround.gameObject.SetActive(true);
+            gameoverUI.gameObject.SetActive(true);
+            //backGround.gameObject.SetActive(true);
             isPaused = true;
             isPlay = false;
             float distance = GameManager.instance.hamster.distance;
-            GameManager.instance.dataManager.CheakBestScore(distance);//Data메니져에서 최고기록 계산
+            gameoverUI.ShowFinalScore(seedCounter,hamster.totalComboCount, hamster.maxComboCount, hamster.distance);
+           // GameManager.instance.dataManager.CheakBestScore(distance);//Data메니져에서 최고기록 계산
         }
 
         public void ShowCharacterInfo(){
@@ -210,6 +218,7 @@ IEnumerator CorutineStartSetting()
     }
     IEnumerator CorutineReturnTitle(){
          backGroundObjectManager.StopCloudCreation();//구름 오브젝트 생성
+         
         AudioManager.Instance.PlaySfx(AudioManager.Sfx.button);
         ChangeSceneEffect.gameObject.SetActive(true);
         yield return new WaitForSecondsRealtime(1); 

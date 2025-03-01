@@ -49,7 +49,7 @@ if (cloudAnimator != null)
 
                 // 위치 설정
                 RectTransform rectTransform = cloudParent.GetComponent<RectTransform>();
-                rectTransform.anchoredPosition = new Vector2(1000, randomOffset_Y); // y축 랜덤 설정
+                rectTransform.anchoredPosition = new Vector2(1500, randomOffset_Y); // y축 랜덤 설정
 
                 cloudParent.SetActive(true);
             }
