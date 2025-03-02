@@ -64,7 +64,7 @@ public class Hamster : MonoBehaviour
     {
           AudioManager.Instance.PlaySfx(AudioManager.Sfx.getCombo);
         nowComboCount++; // 현재 콤보 증가
-        comboText.text = nowComboCount + "Combo!";
+        comboText.text = nowComboCount + " Combo!";
         comboText_Anim.SetTrigger("Up");
           // 🔹 현재 콤보가 기존 최대 콤보보다 크면 업데이트
         if (nowComboCount > maxComboCount)
@@ -151,7 +151,7 @@ public class Hamster : MonoBehaviour
          // 투명도 변경
         Color originalColor = spr.color;
         spr.color = new Color(originalColor.r, originalColor.g, originalColor.b, 0.5f);
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(1);
 
         if(nowDead != true){
             jump.moveSpeed = originspeed;
