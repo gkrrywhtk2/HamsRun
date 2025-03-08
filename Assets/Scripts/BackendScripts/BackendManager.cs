@@ -44,11 +44,35 @@ public class BackendManager : MonoBehaviour
         {
             Debug.Log("자동 로그인 성공"); //statusCode : 201
              moblieLog.text = "자동 로그인 성공 : ";
+            init_DataSetup();
         }
         else
         {
             Debug.Log("자동 로그인 실패");
              moblieLog.text = "자동 로그인 실패 : ";
+        }
+    }
+
+    public void init_DataSetup()
+    {
+        Debug.Log("초기 데이터 셋업 시작");
+        var bro = Backend.GameData.GetMyData("USER_DATA", new Where());
+        if (bro.IsSuccess())
+        {
+            Debug.Log("데이터 조회 성공");
+            LitJson.JsonData gameDataJson = bro.FlattenRows(); //Json으로 리턴된 데이터를 받아옴
+
+            //받아온 데이터 개수가 0이면 데이터 존재 x
+            if (gameDataJson.Count <= 0)
+            {
+                Debug.LogWarning("데이터가 존재하지 않음");
+            }
+            else
+            {
+                s_gamerID = gameDataJson[0]["s_gamerID"].ToString();
+                s_bestScore = float.Parse(gameDataJson[0]["s_bestScore"].ToString());
+                s_coin = int.Parse(gameDataJson[0]["s_coin"].ToString());
+            }
         }
     }
 
@@ -60,7 +84,7 @@ public class BackendManager : MonoBehaviour
         {
             Debug.Log("게스트 로그인 성공 : " + bro);
               moblieLog.text = "게스트 로그인 성공 : " + bro;
-            InitUserData();
+            Init_UserData();
         }
         else
         {
@@ -111,7 +135,7 @@ public class BackendManager : MonoBehaviour
     }
 
     //DB생성을 위한 초기 데이터 삽입
-    public void InitUserData()
+    public void Init_UserData()
     {
         Debug.Log("초기 데이터 삽입 시작");
 
@@ -121,9 +145,9 @@ public class BackendManager : MonoBehaviour
         s_coin = 0;
         s_bestScore = 0;
 
-        param.Add("GamerID", s_gamerID);
-        param.Add("Coin", s_coin);
-        param.Add("BestScore", s_bestScore);
+        param.Add("s_gamerID", s_gamerID);
+        param.Add("s_coin", s_coin);
+        param.Add("s_bestScore", s_bestScore);
 
         var bro2 = Backend.GameData.Insert("USER_DATA", param);
         if (bro2.IsSuccess())
