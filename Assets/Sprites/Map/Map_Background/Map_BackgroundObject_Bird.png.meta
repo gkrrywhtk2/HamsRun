@@ -210,7 +210,10 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Map_BackgroundObject_Bird_0: -7683109198743173911
+      Map_BackgroundObject_Bird_1: 4226668354195143662
+      Map_BackgroundObject_Bird_2: 340401092591949261
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

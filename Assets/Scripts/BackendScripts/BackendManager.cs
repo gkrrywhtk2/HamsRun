@@ -8,11 +8,16 @@ using NUnit.Framework;
 
 public class BackendManager : MonoBehaviour
 {
-    BackendUserData userData = new BackendUserData();
+    Param param = new Param();
+
+    public string s_gamerID; //게이머ID
+    public float s_bestScore;//유저의 최고 점수 저장
+    public int s_coin;//현재 재화 보유량
+
     public TMP_Text moblieLog;
 
 
-    public TextMeshProUGUI coinText;
+    //서버 연동 및 초기 설정 
     void Start()
     {
         var bro = Backend.Initialize();
@@ -31,6 +36,7 @@ public class BackendManager : MonoBehaviour
         }
     }
 
+    //자동 로그인
     private void AutoLogin()
     {
         BackendReturnObject bro = Backend.BMember.LoginWithTheBackendToken();
@@ -46,6 +52,7 @@ public class BackendManager : MonoBehaviour
         }
     }
 
+    //게스트 로그인
     public void StartGuestLogin()
     {
         BackendReturnObject bro = Backend.BMember.GuestLogin("게스트 로그인");
@@ -62,6 +69,7 @@ public class BackendManager : MonoBehaviour
         }
     }
 
+    //로그아웃
     public void StartLogout()
     {
         // 서버에 유저 등록은 되어있음
@@ -79,6 +87,7 @@ public class BackendManager : MonoBehaviour
         }
     }
 
+    //회원 탈퇴
     public void StartSignOut()
     {
         // 유저 삭제
@@ -101,18 +110,20 @@ public class BackendManager : MonoBehaviour
         Debug.Log("회원 탈퇴 완료");
     }
 
+    //DB생성을 위한 초기 데이터 삽입
     public void InitUserData()
     {
         Debug.Log("초기 데이터 삽입 시작");
 
         BackendReturnObject bro = Backend.BMember.GetUserInfo();
 
-        userData.gamerId = bro.GetReturnValuetoJSON()["row"]["gamerId"].ToString();
-        userData.coin = 0;
+        s_gamerID = bro.GetReturnValuetoJSON()["row"]["gamerId"].ToString();
+        s_coin = 0;
+        s_bestScore = 0;
 
-        Param param = new Param();
-        param.Add("gamerId", userData.gamerId);
-        param.Add("coin", userData.coin);
+        param.Add("GamerID", s_gamerID);
+        param.Add("Coin", s_coin);
+        param.Add("BestScore", s_bestScore);
 
         var bro2 = Backend.GameData.Insert("USER_DATA", param);
         if (bro2.IsSuccess())
@@ -120,7 +131,9 @@ public class BackendManager : MonoBehaviour
             Debug.Log("초기 데이터 삽입 성공");
         }
     }
-    public void GetUserData()
+    
+    //DB데이터 조회(현재는 로그만 출력)
+    public void get_AllData()
     {
         Debug.Log("유저 데이터 조회 시작");
 
@@ -139,8 +152,8 @@ public class BackendManager : MonoBehaviour
             {
                 Debug.Log(
                     $"유저 데이터 출력\n" +
-                    $"gamerId : {gameDataJson[0]["gamerId"].ToString()}\n" +
-                    $"coin : {gameDataJson[0]["coin"].ToString()}"
+                    $"gamerId : {gameDataJson[0]["GamerID"].ToString()}\n" +
+                    $"coin : {gameDataJson[0]["Coin"].ToString()}"
                     );
 
             }
@@ -151,30 +164,97 @@ public class BackendManager : MonoBehaviour
         }
     }
 
-    public void UpdateUserData()
+    public void update_AllData(int coin, float score)
     {
-        Debug.Log("유저 데이터 수정 시작");
+        Debug.Log("모든 데이터 업데이트 시작");
 
-        var bro = Backend.GameData.GetMyData("USER_DATA", new Where());
+        set_coin(coin);
+        param.Add("USER_DATA", s_coin);
+
+        if (s_bestScore < score)
+        {
+            set_bestScore(score);
+            param.Add("USER_DATA", s_bestScore);
+        }
+        
+        var bro = Backend.GameData.Update("USER_DATA", new Where(), param);
+
         if (bro.IsSuccess())
         {
-            Debug.Log("유저 데이터 수정 중...");
-
-            userData.coin = int.Parse(coinText.text);
-
-            Param param = new Param();
-
-            param.AddCalculation("coin", GameInfoOperator.addition, userData.coin);
-
-            var bro2 = Backend.GameData.UpdateWithCalculation("USER_DATA", new Where(), param);
-            userData.coin = 0;
-            Debug.Log("유저 데이터 수정 성공");
+            Debug.Log("모든 데이터 업데이트 성공");
         }
         else
         {
-            Debug.Log("유저 데이터 수정 실패" + bro);
+            Debug.LogError("모든 데이터 업데이트 실패");
         }
+        
 
     }
 
+    public string get_gamerID()
+    {
+        return s_gamerID;
+    }
+    public void set_gamerID(string ID)
+    {
+        s_gamerID = ID;
+    }
+    public void update_gamerID(string ID)
+    {
+        s_gamerID = ID;
+        param.Add("USER_DATA", s_gamerID);
+        var bro = Backend.GameData.Update("USER_DATA", new Where(), param);
+        if (bro.IsSuccess())
+        {
+            Debug.Log("Update GamerID Complete");
+        }
+        else
+        {
+            Debug.Log("Update GamerID Failed");
+        }
+    }
+    public int get_coin()
+    {
+        return s_coin;
+    }
+    public void set_coin(int c)
+    {
+        s_coin = c;
+    }
+    public void update_coin(int coin)
+    {
+        s_coin = coin;
+        param.Add("USER_DATA", s_coin);
+        var bro = Backend.GameData.Update("USER_DATA", new Where(), param);
+        if (bro.IsSuccess())
+        {
+            Debug.Log("Update GamerID Complete");
+        }
+        else
+        {
+            Debug.Log("Update GamerID Failed");
+        }
+    }
+    public float get_bestScore()
+    {
+        return s_bestScore;
+    }
+    public void set_bestScore(float s)
+    {
+        s_bestScore = s;
+    }
+    public void update_bestScore(float score)
+    {
+        s_bestScore = score;
+        param.Add("USER_DATA", s_bestScore);
+        var bro = Backend.GameData.Update("USER_DATA", new Where(), param);
+        if (bro.IsSuccess())
+        {
+            Debug.Log("Update GamerID Complete");
+        }
+        else
+        {
+            Debug.Log("Update GamerID Failed");
+        }
+    }
 }

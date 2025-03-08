@@ -160,7 +160,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Map_object_mushroom1_0: -6472698789865040037
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

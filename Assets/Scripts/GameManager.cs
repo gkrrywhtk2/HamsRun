@@ -23,7 +23,6 @@ public class GameManager : MonoBehaviour
         //GameSetting
         public static GameManager instance;
         public BackendManager backendManager;
-        public DataManager dataManager;
         public backgroundPolling backgroundPolling;
         public BackGroundObjectManager backGroundObjectManager;
         public bool isPlay;
@@ -157,8 +156,8 @@ IEnumerator CorutineStartSetting()
             isPaused = true;
             isPlay = false;
             float distance = GameManager.instance.hamster.distance;
-            GameManager.instance.dataManager.CheakBestScore(distance);//Data메니져에서 최고기록 계산
-        }
+            //GameManager.instance.dataManager.CheakBestScore(distance);//Data메니져에서 최고기록 계산    
+    }
 
         public void ShowCharacterInfo(){
             characterInfoUI.gameObject.SetActive(true);
