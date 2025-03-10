@@ -23,7 +23,6 @@ public class GameManager : MonoBehaviour
         //GameSetting
         public static GameManager instance;
         public BackendManager backendManager;
-        public DataManager dataManager;
         public backgroundPolling backgroundPolling;
         public BackGroundObjectManager backGroundObjectManager;
         public bool isPlay;
@@ -154,19 +153,22 @@ IEnumerator CorutineStartSetting()
         }
 
         public void GameOver(){
-            
-            backGroundObjectManager.StopCloudCreation();//구름 오브젝트 생성 중지
-            AudioManager.Instance.PlaySfx(AudioManager.Sfx.gameOver);
-            //restartButton.gameObject.SetActive(true);
-            Time.timeScale = 0; // 게임 시간 정지
-            gameoverUI.gameObject.SetActive(true);
-            //backGround.gameObject.SetActive(true);
-            isPaused = true;
-            isPlay = false;
-            float distance = GameManager.instance.hamster.distance;
-            gameoverUI.ShowFinalScore(seedCounter,hamster.totalComboCount, hamster.maxComboCount, hamster.distance);
-           // GameManager.instance.dataManager.CheakBestScore(distance);//Data메니져에서 최고기록 계산
-        }
+    backGroundObjectManager.StopCloudCreation();//구름 오브젝트 생성 중지
+    AudioManager.Instance.PlaySfx(AudioManager.Sfx.gameOver);
+    //restartButton.gameObject.SetActive(true);
+    Time.timeScale = 0; // 게임 시간 정지
+    gameoverUI.gameObject.SetActive(true);
+    //backGround.gameObject.SetActive(true);
+    isPaused = true;
+    isPlay = false;
+    float distance = GameManager.instance.hamster.distance;
+    
+    // 점수 UI 표시
+    gameoverUI.ShowFinalScore(seedCounter, hamster.totalComboCount, hamster.maxComboCount, hamster.distance);
+    
+    // 주석 처리된 최고 기록 확인 코드
+    //GameManager.instance.dataManager.CheakBestScore(distance);//Data메니져에서 최고기록 계산
+}
 
         public void ShowCharacterInfo(){
             characterInfoUI.gameObject.SetActive(true);
