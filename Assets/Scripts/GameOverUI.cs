@@ -42,6 +42,7 @@ public class GameOverUI : MonoBehaviour
     comboScoreText.text = totalcomboScore.ToString() + "개";
 
     //GameManager.instance.dataManager.CheakBestScore(targetScore);//Data메니져에서 최고기록 계산
+    GameManager.instance.backendManager.update_AllData(seedScore,displayedScore);
 }
 
 public void Init(){
