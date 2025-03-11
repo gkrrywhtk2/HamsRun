@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: SmartHam
+  m_Controller: {fileID: 9100000, guid: 073b83f29db2d4be7b94bc0fd68ccc29, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: ac8988261470546dabef51ab99d353e6, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 153f34fad57da41be9d5d2ea61455532, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 0544b65793aea4effb0fa61e5acd7100, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 0a76779a9cbe64154aa2d25271eee54f, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: eadda9477e231452698c5c1e2dc9a54d, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 1aa5a2e2c3a6442ac80682477f756387, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 31d2cc5e226ef4ceaae72b41604ac9b8, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: aac6ab85cdc424662b4964c167b6a04c, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 24e7485eb02f041c8972b3e79f925289, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 02823c7558d7e400d82cb890e789016e, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 0569614e09a8c45778da22a2d9aaf79f, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 8a80956f792af42e89c3cc88bb0c25a0, type: 2}

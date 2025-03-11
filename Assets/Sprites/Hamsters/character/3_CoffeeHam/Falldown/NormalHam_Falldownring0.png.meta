@@ -61,7 +61,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -276,7 +276,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -285,7 +285,13 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      NormalHam_Falldownring0_0: -8072433777528703821
+      NormalHam_Falldownring0_1: 7384754548719741571
+      NormalHam_Falldownring0_2: -8453984798163628645
+      NormalHam_Falldownring0_3: -9083904615306859490
+      NormalHam_Falldownring0_4: 6021827279384627328
+      NormalHam_Falldownring0_5: -7436315932103646840
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

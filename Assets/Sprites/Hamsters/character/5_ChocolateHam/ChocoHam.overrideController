@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: ChocoHam
+  m_Controller: {fileID: 9100000, guid: 073b83f29db2d4be7b94bc0fd68ccc29, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: ac8988261470546dabef51ab99d353e6, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: ca7127ddeddbe460ebe8e784f5a1afc1, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 0544b65793aea4effb0fa61e5acd7100, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 384e0e99c1470470180312fe8c4d08ec, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: eadda9477e231452698c5c1e2dc9a54d, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 19a013f2a5b2448eaaff0ccaefcbab35, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 31d2cc5e226ef4ceaae72b41604ac9b8, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 64612d2f61fd642da809652d01bbe3cf, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 24e7485eb02f041c8972b3e79f925289, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 15ac403ae32b74de4a0aa715c55615e5, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 0569614e09a8c45778da22a2d9aaf79f, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 2d9d451ca98c94da99f8e8a18ac9c866, type: 2}

@@ -30,6 +30,7 @@ public class GameManager : MonoBehaviour
     public ObjectPooling poolManager;//오브젝트 풀링
     public MapPooling mapPooling;//맵 풀링
     public MapManager mapManager;//맵 관리
+    public HamsterManager hamsterManager;//햄스터 데이터 관리
     public Hamster player;
       [Header("#UI Object")]
       public GameObject startButton;//게임시작 버튼
@@ -119,6 +120,9 @@ IEnumerator CorutineStartSetting()
              //타이틀 화면에서 게임시작 누르면 캐릭터 선택창으로 넘어가는 함수
               ChangeSceneEffect.gameObject.SetActive(true);
               yield return new WaitForSeconds(1);//1초 뒤 활성화
+
+             instance.hamsterManager.GetHamsterList();//보유 햄스터에 따른 프레임 초기화
+             
              // logo.gameObject.SetActive(false);//로고 비활성화
             backGroundAnim.gameObject.SetActive(true);
             characterSelectUI.gameObject.SetActive(true);

@@ -26,6 +26,9 @@ public class Hamster : MonoBehaviour
 
     public int life;
     public bool nowDead = false;
+    public int selectedHamsterID;
+    //햄스터 런타임 애니메이터 컨트롤러
+    public RuntimeAnimatorController[] RAC;
   
 
     void Start()
@@ -47,6 +50,7 @@ public class Hamster : MonoBehaviour
         maxComboCount = 0;
         totalComboCount = 0;
         comboText.text = "";
+        anim.runtimeAnimatorController = RAC[selectedHamsterID];//지정된 햄스터로 변경
     }
     public void LateUpdate()
     {

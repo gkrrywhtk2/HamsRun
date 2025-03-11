@@ -12,7 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65b3c04dd04ce4816b398effe675f498, type: 3}
   m_Name: 1_BrindleHam
   m_EditorClassIdentifier: 
-  hamsterName: 
-  hamsterID: 0
-  animatorController: {fileID: 0}
-  animatorOverrideController: {fileID: 22100000, guid: 99a422d17efa249d295d18c765a4e6f4, type: 2}
+  hamsterName: "\uC5BC\uB8E9\uD584"
+  hamsterID: 1
+  idleImage: {fileID: 21300000, guid: f6a2c42116aae4b7b906c504647e6a70, type: 3}

@@ -14,5 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hamsterName: "\uC6A9\uAC10\uD584"
   hamsterID: 0
-  animatorController: {fileID: 9100000, guid: 073b83f29db2d4be7b94bc0fd68ccc29, type: 2}
-  animatorOverrideController: {fileID: 0}
+  idleImage: {fileID: 21300000, guid: ff4f6d8d7605f44688c961c20df9c522, type: 3}
