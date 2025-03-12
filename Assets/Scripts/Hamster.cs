@@ -1,8 +1,6 @@
 using System.Collections;
-using Platformer;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Android;
 
 public class Hamster : MonoBehaviour
 {
