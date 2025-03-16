@@ -12,9 +12,12 @@ public class MapManager : MonoBehaviour
         // 맵 오브젝트 세팅
         int mapNumber = Random.Range(1, GameManager.instance.mapPooling.prefabs.Length);//0번은 BasicMapTile
         Transform mapTile = GameManager.instance.mapPooling.Get(mapNumber).GetComponent<Transform>();
-        int mapsXpos = 126 + (mapIndex - 1) * 137;
+        int mapsXpos = 85 + (mapIndex - 1) * 145;
         mapTile.position = new Vector3(mapsXpos, 1.8f, 0);
         mapIndex++;
+
+        //햄스터 이동 속도 증가
+        GameManager.instance.player.jump.SpeedUp();
     }
 
     public void FirstMapSetting()

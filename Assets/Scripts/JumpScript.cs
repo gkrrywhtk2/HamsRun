@@ -37,12 +37,11 @@ public class JumpScript : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
         coinVec = 0;
-        SpeedUp();
     }
       public void JumpSliderUpdate(){
 
     }
-     private bool isHolding = false;  // 1초 후 true로 변경될 값
+
     private Coroutine holdCoroutine;
 
     public void SliderON()
@@ -59,7 +58,7 @@ public class JumpScript : MonoBehaviour
         {
             StopCoroutine(holdCoroutine);
         }
-        isHolding = false;
+       // isHolding = false;
         jumpSliderAnim.SetBool("Charge", false);
     }
 
@@ -68,7 +67,7 @@ public class JumpScript : MonoBehaviour
         yield return new WaitForSeconds(0.2f); // 1초 대기
         if(!isCharging)//차지중이 아니라면 정지
             yield break;
-        isHolding = true; // 1초 후 true로 변경
+       // isHolding = true; // 1초 후 true로 변경
          anim.SetBool("Ready", true);
         anim.SetBool("ReturnRun", false);
         jumpSliderAnim.SetBool("Charge", true);
@@ -250,17 +249,9 @@ private void FixedUpdate() {
 
         public void SpeedUp(){
          //난이도 증가 함수
-         StartCoroutine(SpeedUpCorutine());
+        // StartCoroutine(SpeedUpCorutine()); 시간에 따른 이동 속도 증가 삭제
+            moveSpeed += 0.5f;
         }
-        IEnumerator SpeedUpCorutine(){
-             while (true) // 무한 반복
-            {
-                yield return new WaitForSeconds(15f); // 15초마다 실행
-                moveSpeed += 1;
-            
-            }
-        
-        }
-        
+      
    
 }
