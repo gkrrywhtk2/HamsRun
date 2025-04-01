@@ -160,7 +160,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      DustHam_Charge0_0: -4006293175790282635
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

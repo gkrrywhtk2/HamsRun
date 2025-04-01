@@ -160,7 +160,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      HamsterName_Glinding1_0: 3956586619813294646
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -210,7 +210,10 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      AlienHam_Jump1_!!!object_0: 91438897717815373
+      AlienHam_Jump1_!!!object_1: -7088182727412895702
+      AlienHam_Jump1_!!!object_2: -3637708766488983365
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

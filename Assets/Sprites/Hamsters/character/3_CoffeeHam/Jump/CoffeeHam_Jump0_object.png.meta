@@ -160,7 +160,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      CoffeeHam_Jump0_object_0: -6315052136867424418
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

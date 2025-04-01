@@ -235,7 +235,11 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      SnowHam_Idle1_object_0: 8558022322917060056
+      SnowHam_Idle1_object_1: -5267793995650301516
+      SnowHam_Idle1_object_2: 4649828234061626524
+      SnowHam_Idle1_object_3: -3089784151988252927
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -160,7 +160,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      NormalHam_Glinding1_0: 1943502775229993445
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

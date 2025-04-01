@@ -160,7 +160,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      DustHam_Jump1_0: 7034630681239023776
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

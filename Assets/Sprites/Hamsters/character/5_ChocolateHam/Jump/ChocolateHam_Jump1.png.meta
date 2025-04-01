@@ -160,7 +160,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      ChocolateHam_Jump1_0: -7683807313667950092
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -285,7 +285,13 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      NormalHam_Falldownring1_0: 6736317034600986915
+      NormalHam_Falldownring1_1: -4281823145455893116
+      NormalHam_Falldownring1_2: 1881330805125818570
+      NormalHam_Falldownring1_3: -5168812326302628590
+      NormalHam_Falldownring1_4: 6091074463169460205
+      NormalHam_Falldownring1_5: 5613334082192645147
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

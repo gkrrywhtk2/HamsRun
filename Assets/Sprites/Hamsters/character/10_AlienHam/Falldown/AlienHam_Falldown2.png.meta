@@ -160,7 +160,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      AlienHam_Falldown2_0: 4917453646157518999
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

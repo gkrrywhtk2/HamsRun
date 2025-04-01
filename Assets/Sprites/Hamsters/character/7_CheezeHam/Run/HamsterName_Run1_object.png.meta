@@ -160,7 +160,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      HamsterName_Run1_object_0: -7518775807651712020
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

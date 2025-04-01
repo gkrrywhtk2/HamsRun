@@ -160,7 +160,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      SmartHam_Charge0_0: -736842928570235751
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -160,7 +160,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      ChocolateHam_Glinding0_object_0: 1436283329229787803
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

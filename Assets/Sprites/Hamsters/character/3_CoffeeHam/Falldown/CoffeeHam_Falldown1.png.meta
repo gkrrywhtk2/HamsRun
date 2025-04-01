@@ -160,7 +160,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      CoffeeHam_Falldown1_0: -8507054173665069388
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

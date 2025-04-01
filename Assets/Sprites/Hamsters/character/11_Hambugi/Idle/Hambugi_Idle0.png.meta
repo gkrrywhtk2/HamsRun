@@ -160,7 +160,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Hambugi_Idle0_0: -5706935951590642772
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -160,7 +160,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      GrubbyHam_Falldown1_0: 8981933615391229056
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

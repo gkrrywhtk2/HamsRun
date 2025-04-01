@@ -160,7 +160,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      CheezeHam_Idle0_object_0: -4777907133781488292
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
