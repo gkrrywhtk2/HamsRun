@@ -44,6 +44,9 @@ public class GameManager : MonoBehaviour
         public GameObject characterInfoUI;//햄스터 상세 정보UI
         public GameObject pauseButtons;//일시정지 버튼 3개
         public GameObject resumeButton;//계속 이어가기 버튼
+        //햄스터 선택 창
+        public GameObject playButton;//게임 시작 버튼
+        public GameObject buyButton;//햄스터 구매 버튼
 
 public GameOverUI gameoverUI;//게임 오버 UI 창
 

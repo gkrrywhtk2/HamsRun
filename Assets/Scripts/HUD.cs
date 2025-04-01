@@ -4,7 +4,7 @@ using Platformer;
 
 public class HUD : MonoBehaviour
 {
-     public enum InfoType {Coin, Speed, distanceRun, Seed}
+     public enum InfoType {Coin, Speed, distanceRun, Seed, GetSeed}
     public InfoType type;
     public Hamster hamster;
     private Transform hamsterVec;
@@ -44,6 +44,11 @@ public class HUD : MonoBehaviour
              
               int count = GameManager.instance.seedCounter; // 자연수 변환
               thisText.text = string.Format("{0:N0}", count); // 쉼표 추가 및  붙이기
+                  break;
+                 case InfoType.GetSeed:
+             
+              int seedCount = GameManager.instance.backendManager.s_coin; // 자연수 변환
+              thisText.text = seedCount.ToString(); // 쉼표 추가 및  붙이기
                   break;
 
         }
