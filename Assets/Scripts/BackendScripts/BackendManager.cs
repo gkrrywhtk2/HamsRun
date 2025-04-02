@@ -49,9 +49,11 @@ public class BackendManager : MonoBehaviour
         {
             Debug.Log("자동 로그인 실패");
              moblieLog.text = "자동 로그인 실패 : ";
+            StartGuestLogin();
         }
     }
 
+    // 서버에 저장된 데이터를 불러옴
     public void init_DataSetup()
     {
         Debug.Log("초기 데이터 셋업 시작");
@@ -72,7 +74,18 @@ public class BackendManager : MonoBehaviour
                 s_bestScore = float.Parse(gameDataJson[0]["s_bestScore"].ToString());
                 s_coin = int.Parse(gameDataJson[0]["s_coin"].ToString());
             }
+            Debug.Log("초기 데이터 셋업 성공");
+            Debug.Log(
+                $"gamerID : {s_gamerID}\n"+ 
+                $"s_bestScore : {s_bestScore}\n"+
+                $"s_coin : {s_coin}\n"
+                );
         }
+        else
+        {
+            Debug.Log("초기 데이터 셋업 실패");
+        }
+        
     }
 
     //게스트 로그인
@@ -92,7 +105,7 @@ public class BackendManager : MonoBehaviour
         }
     }
 
-    //로그아웃
+    //로그아웃(아직은 안쓰는 코드)
     public void StartLogout()
     {
         // 서버에 유저 등록은 되어있음
