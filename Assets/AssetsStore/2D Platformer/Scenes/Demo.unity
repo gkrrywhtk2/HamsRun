@@ -42644,6 +42644,7 @@ GameObject:
   - component: {fileID: 1109928422}
   - component: {fileID: 1109928421}
   - component: {fileID: 1109928420}
+  - component: {fileID: 1109928423}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -42783,6 +42784,28 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1109928418}
   m_CullTransparentMesh: 1
+--- !u!95 &1109928423
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1109928418}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: aa47c4bf8e8e641499e6375add64f59a, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1111380635
 GameObject:
   m_ObjectHideFlags: 0
@@ -55345,6 +55368,7 @@ MonoBehaviour:
   s_gamerID: 
   s_bestScore: 0
   s_coin: 0
+  s_ownedHamsterList: 
   moblieLog: {fileID: 1209046898}
 --- !u!1 &1357057685
 GameObject:
@@ -58517,7 +58541,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1464207566}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1949677543}
+        m_TargetAssemblyTypeName: HamsterManager, Assembly-CSharp
+        m_MethodName: PurchaseButton
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1464207566
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -79362,9 +79398,13 @@ MonoBehaviour:
   - {fileID: 1294392073}
   - {fileID: 1141278725}
   - {fileID: 1357770566}
-  ownedHamsterList: 
+  seedAnim: {fileID: 1109928423}
+  selectedIndex: 0
   hamsterName: {fileID: 5989356}
   selectedHamsterImage: {fileID: 1652641156}
+  backendManager: {fileID: 1355577242}
+  purChaseButton: {fileID: 1464207563}
+  playButton: {fileID: 667979918}
 --- !u!1 &1954935484
 GameObject:
   m_ObjectHideFlags: 0

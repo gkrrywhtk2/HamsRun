@@ -7,9 +7,12 @@ public class HamsterFrame : MonoBehaviour
     public int hamsterID;
     public GameObject lockBackGround;
     public bool isAqauire;
+    HamsterManager hamsterManager;
+  
 
-    
-    public void Init(int id, bool isAqauire){
+
+  public void Init(int id, bool isAqauire){
+        hamsterManager = GameManager.instance.hamsterManager;
         if(id == -1){
             //미사용 프레임 비활성화
             hamsterID = id;
@@ -17,7 +20,7 @@ public class HamsterFrame : MonoBehaviour
             lockBackGround.gameObject.SetActive(false);
         }else{
             hamsterID = id;
-            hamsterImage.sprite = GameManager.instance.hamsterManager.datas[hamsterID].idleImage;
+            hamsterImage.sprite = hamsterManager.datas[hamsterID].idleImage;
             lockBackGround.SetActive(!isAqauire);
             this.isAqauire = isAqauire;
         }
@@ -28,17 +31,18 @@ public class HamsterFrame : MonoBehaviour
     }
 
     public void TouchFrame(){
-
+         hamsterManager = GameManager.instance.hamsterManager;
         if(hamsterID == -1)
             return;
         //데이터 가져오기
         HamsterData data =   GameManager.instance.hamsterManager.datas[hamsterID];
 
         //햄스터 정보 UI 이름 변경
-        GameManager.instance.hamsterManager.hamsterName.text = data.hamsterName;
+        hamsterManager.hamsterName.text = data.hamsterName;
 
         //햄스터 정보 UI 이미지 변경
-        GameManager.instance.hamsterManager.selectedHamsterImage.sprite = data.idleImage;
+        hamsterManager.selectedHamsterImage.sprite = data.idleImage;
+        hamsterManager.selectedIndex = hamsterID;
 
         if(isAqauire){
             //해당 햄스터를 보유했다면

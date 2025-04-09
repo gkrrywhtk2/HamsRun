@@ -5,6 +5,8 @@ using TMPro;
 using JetBrains.Annotations;
 using UnityEngine.Video;
 using NUnit.Framework;
+using System.Collections.Generic;
+using LitJson;
 
 public class BackendManager : MonoBehaviour
 {
@@ -12,6 +14,7 @@ public class BackendManager : MonoBehaviour
     public string s_gamerID; //게이머ID
     public float s_bestScore;//유저의 최고 점수 저장
     public int s_coin;//현재 재화 보유량
+    public List<bool> s_ownedHamsterList = new List<bool>();//보유한 햄스터 리스트
 
     public TMP_Text moblieLog;
 
@@ -54,39 +57,78 @@ public class BackendManager : MonoBehaviour
     }
 
     // 서버에 저장된 데이터를 불러옴
-    public void init_DataSetup()
-    {
-        Debug.Log("초기 데이터 셋업 시작");
-        var bro = Backend.GameData.GetMyData("USER_DATA", new Where());
-        if (bro.IsSuccess())
-        {
-            Debug.Log("데이터 조회 성공");
-            LitJson.JsonData gameDataJson = bro.FlattenRows(); //Json으로 리턴된 데이터를 받아옴
+  public void init_DataSetup()
+{
+    Debug.Log("초기 데이터 셋업 시작");
+    var bro = Backend.GameData.GetMyData("USER_DATA", new Where());
 
-            //받아온 데이터 개수가 0이면 데이터 존재 x
-            if (gameDataJson.Count <= 0)
-            {
-                Debug.LogWarning("데이터가 존재하지 않음");
-            }
-            else
-            {
-                s_gamerID = gameDataJson[0]["s_gamerID"].ToString();
-                s_bestScore = float.Parse(gameDataJson[0]["s_bestScore"].ToString());
-                s_coin = int.Parse(gameDataJson[0]["s_coin"].ToString());
-            }
-            Debug.Log("초기 데이터 셋업 성공");
-            Debug.Log(
-                $"gamerID : {s_gamerID}\n"+ 
-                $"s_bestScore : {s_bestScore}\n"+
-                $"s_coin : {s_coin}\n"
-                );
+    if (bro.IsSuccess())
+    {
+        Debug.Log("데이터 조회 성공");
+        LitJson.JsonData gameDataJson = bro.FlattenRows();
+
+        if (gameDataJson.Count <= 0)
+        {
+            Debug.LogWarning("데이터가 존재하지 않음");
         }
         else
         {
-            Debug.Log("초기 데이터 셋업 실패");
+                        // 1. 서버로부터 데이터 파싱
+                        s_gamerID = gameDataJson[0]["s_gamerID"].ToString();
+                        s_bestScore = float.Parse(gameDataJson[0]["s_bestScore"].ToString());
+                        s_coin = int.Parse(gameDataJson[0]["s_coin"].ToString());
+
+                // 2. s_ownedHamsterList 파싱
+                if (gameDataJson[0].Keys.Contains("s_ownedHamsterList"))
+            {
+                LitJson.JsonData jsonDataList = gameDataJson[0]["s_ownedHamsterList"];
+                Debug.Log("서버로부터 받은 s_ownedHamsterList 원시 데이터: " + jsonDataList.ToJson());
+
+                s_ownedHamsterList.Clear();
+                for (int i = 0; i < jsonDataList.Count; i++)
+                {
+                    s_ownedHamsterList.Add((bool)jsonDataList[i]);
+                }
+            }
+                else
+                {
+                    Debug.LogWarning("s_ownedHamsterList가 없어 기본값으로 설정 후 저장함");
+
+                    // 기본값 설정
+                    GetOwnedHamsterList(); // 예: 용감햄만 true
+
+                    // 서버에 해당 필드 추가
+                    Param patchParam = new Param();
+                    patchParam.Add("s_ownedHamsterList", s_ownedHamsterList);
+
+                // string inDate = gameDataJson[0]["inDate"].ToString();
+                    var patchBro = Backend.GameData.Update("USER_DATA", new Where(), patchParam);
+
+                    if (patchBro.IsSuccess())
+                    {
+                        Debug.Log("기존 유저에게 s_ownedHamsterList 필드 추가 성공");
+                    }
+                    else
+                    {
+                        Debug.LogWarning("기존 유저에게 s_ownedHamsterList 필드 추가 실패: " + patchBro.GetMessage());
+                    }
+                }
+
+                        Debug.Log("초기 데이터 셋업 성공");
+                        Debug.Log(
+                            $"gamerID : {s_gamerID}\n" +
+                            $"s_bestScore : {s_bestScore}\n" +
+                            $"s_coin : {s_coin}\n"
+                        );
         }
-        
     }
+    else
+    {
+        Debug.Log("초기 데이터 셋업 실패");
+    }
+}
+
+
 
     //게스트 로그인
     public void StartGuestLogin()
@@ -157,10 +199,13 @@ public class BackendManager : MonoBehaviour
         s_gamerID = bro.GetReturnValuetoJSON()["row"]["gamerId"].ToString();
         s_coin = 0;
         s_bestScore = 0;
+        GetOwnedHamsterList();//초기 햄스터 데이터 세팅, 용감햄만 보유
+
 
         param.Add("s_gamerID", s_gamerID);
         param.Add("s_coin", s_coin);
         param.Add("s_bestScore", s_bestScore);
+        param.Add("s_ownedHamsterList", s_ownedHamsterList);
 
         var bro2 = Backend.GameData.Insert("USER_DATA", param);
         if (bro2.IsSuccess())
@@ -217,7 +262,7 @@ public class BackendManager : MonoBehaviour
             param.Add("s_bestScore", s_bestScore);
 
         }
-
+        param.Add("s_ownedHamsterList", s_ownedHamsterList);
         var bro = Backend.GameData.Update("USER_DATA", new Where(), param);
         
         if (bro.IsSuccess())
@@ -300,5 +345,37 @@ public class BackendManager : MonoBehaviour
         {
             Debug.Log("Update GamerID Failed");
         }
+    }
+    private List<bool> ParseBoolList(string jsonArrayString)
+{
+    List<bool> list = new List<bool>();
+    JsonData jsonData = JsonMapper.ToObject(jsonArrayString);
+
+    for (int i = 0; i < jsonData.Count; i++)
+    {
+        list.Add(bool.Parse(jsonData[i].ToString()));
+    }
+
+    return list;
+}
+
+
+
+
+    /////
+    /// 
+     public void GetOwnedHamsterList(){
+        //서버로부터 보유한 햄스터를 bool 리스트로 받아온다.
+        s_ownedHamsterList.Add(true);
+        s_ownedHamsterList.Add(false);
+        s_ownedHamsterList.Add(false);
+        s_ownedHamsterList.Add(false);
+        s_ownedHamsterList.Add(false);
+        s_ownedHamsterList.Add(false);
+        s_ownedHamsterList.Add(false);
+        s_ownedHamsterList.Add(false);
+        s_ownedHamsterList.Add(false);
+        s_ownedHamsterList.Add(false);
+        s_ownedHamsterList.Add(false);
     }
 }

@@ -16,10 +16,12 @@ public class GameOverUI : MonoBehaviour
         int finalScore = (int)(distance * 10) + (totalcomboScore * 50) + (maxComboScore * 150);
         StopAllCoroutines(); // 기존 코루틴이 있다면 중지
         StartCoroutine(AnimateScore(displayedScore, finalScore, 1.5f, seedScore,totalcomboScore )); // 1.5초 동안 증가
+        GameManager.instance.backendManager.update_AllData(seedScore,displayedScore);//서버로 데이터 저장
     }
 
     IEnumerator AnimateScore(int startScore, int targetScore, float duration, int seedScore, int totalcomboScore)
 {
+    
     float time = 0;
     while (time < duration)
     {
@@ -28,7 +30,7 @@ public class GameOverUI : MonoBehaviour
         scoreText.text = displayedScore.ToString("N0") + "점"; // 100,000 형식으로 표시
         yield return null;
     }
-
+    
     // 최종 점수 보정
     displayedScore = targetScore;
     scoreText.text = displayedScore.ToString("N0") + "점";
@@ -42,7 +44,7 @@ public class GameOverUI : MonoBehaviour
     comboScoreText.text = totalcomboScore.ToString() + "개";
 
     //GameManager.instance.dataManager.CheakBestScore(targetScore);//Data메니져에서 최고기록 계산
-    GameManager.instance.backendManager.update_AllData(seedScore,displayedScore);
+   
 }
 
 public void Init(){
