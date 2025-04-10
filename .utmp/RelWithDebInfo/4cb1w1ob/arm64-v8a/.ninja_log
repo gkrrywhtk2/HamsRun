@@ -1,5 +1,5 @@
 # ninja log v5
-0	6372	1743594839971281316	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	950b6bf9d06540b6
-6373	10473	1743594844069109888	/Users/fastkim99/Documents/Git_2025/HamsRun/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/4cb1w1ob/obj/arm64-v8a/libswappywrapper.so	223cca1a376c2301
-0	384	1743595017988856165	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	950b6bf9d06540b6
-384	593	1743595018195439408	/Users/fastkim99/Documents/Git_2025/HamsRun/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/4cb1w1ob/obj/arm64-v8a/libswappywrapper.so	223cca1a376c2301
+0	349	1744282860958102618	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	950b6bf9d06540b6
+349	549	1744282861156079764	/Users/fastkim99/Documents/Git_2025/HamsRun/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/4cb1w1ob/obj/arm64-v8a/libswappywrapper.so	223cca1a376c2301
+1	326	1744283041008217048	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	950b6bf9d06540b6
+327	538	1744283041215863483	/Users/fastkim99/Documents/Git_2025/HamsRun/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/4cb1w1ob/obj/arm64-v8a/libswappywrapper.so	223cca1a376c2301
