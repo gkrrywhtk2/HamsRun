@@ -27,6 +27,8 @@ public class Hamster : MonoBehaviour
     public int selectedHamsterID;
     //햄스터 런타임 애니메이터 컨트롤러
     public RuntimeAnimatorController[] RAC;
+    //rect
+    public Transform jumpEffectPos; 
   
 
     void Start()

@@ -16,7 +16,7 @@ public class GameOverUI : MonoBehaviour
         int finalScore = (int)(distance * 10) + (totalcomboScore * 50) + (maxComboScore * 150);
         StopAllCoroutines(); // 기존 코루틴이 있다면 중지
         StartCoroutine(AnimateScore(displayedScore, finalScore, 1.5f, seedScore,totalcomboScore )); // 1.5초 동안 증가
-        GameManager.instance.backendManager.update_AllData(seedScore,displayedScore);//서버로 데이터 저장
+        GameManager.instance.backendManager.update_AllData(seedScore,finalScore);//서버로 데이터 저장
     }
 
     IEnumerator AnimateScore(int startScore, int targetScore, float duration, int seedScore, int totalcomboScore)

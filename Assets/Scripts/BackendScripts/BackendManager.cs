@@ -7,6 +7,8 @@ using UnityEngine.Video;
 using NUnit.Framework;
 using System.Collections.Generic;
 using LitJson;
+using GooglePlayGames;
+using GooglePlayGames.BasicApi;
 
 public class BackendManager : MonoBehaviour
 {
@@ -29,13 +31,48 @@ public class BackendManager : MonoBehaviour
             Debug.Log("백엔드 초기화 성공 : " + bro);
             moblieLog.text = "백엔드 초기화 성공 : " + bro;
             
-            AutoLogin();
+            //AutoLogin();
+
+
+              PlayGamesPlatform.Instance.Authenticate(ProcessAuthentication);
+            void ProcessAuthentication(SignInStatus status) {
+            if (status == SignInStatus.Success) {
+                GetAccessCode();
+                // Continue with Play Games Services
+                init_DataSetup();
+            } else {
+                // Disable your integration with Play Games Services or show a login button
+                // to ask users to sign-in. Clicking it should call
+                // PlayGamesPlatform.Instance.ManuallyAuthenticate(ProcessAuthentication).
+                AutoLogin();
+            }}
         }
         else
         {
             Debug.Log("백엔드 초기화 실패 : " + bro);
             moblieLog.text = "백엔드 초기화 실패 : " + bro;
         }
+    }
+
+    public void GetAccessCode()
+    {
+      PlayGamesPlatform.Instance.RequestServerSideAccess(
+        /* forceRefreshToken= */ false,
+        code => {
+          Debug.Log("구글 인증 코드 : " + code);
+
+          Backend.BMember.GetGPGS2AccessToken(code, googleCallback =>
+          {
+            Debug.Log("GetGPGS2AccessToken 함수 호출 결과 " + googleCallback);
+
+            string accessToken = "";
+
+            if (googleCallback.IsSuccess())
+            {
+              accessToken = googleCallback.GetReturnValuetoJSON()["access_token"].ToString();
+            }
+          });
+        });
     }
 
     //자동 로그인
@@ -306,7 +343,7 @@ public class BackendManager : MonoBehaviour
     }
     public void set_coin(int c)
     {
-        s_coin = c;
+        s_coin += c;
     }
     public void update_coin(int coin)
     {

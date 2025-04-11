@@ -218,39 +218,52 @@ public class JumpScript : MonoBehaviour
   
 
 
-private void FixedUpdate() {
+  private bool wasGrounded = false;
+private bool landedEffectPlayed = false;
 
-        //Landing Platform
-        if(rb.linearVelocity.y < 0){
-            //Debug.Log("착지");
-        Debug.DrawRay(rb.position, Vector3.down, new Color(0,1,0));
-        RaycastHit2D ray = Physics2D.Raycast(rb.position, Vector3.down, 1.5f, LayerMask.GetMask("Block"));
+private void FixedUpdate()
+{
+    if (rb.linearVelocity.y < 0.05f)
+    {
+        RaycastHit2D ray = Physics2D.Raycast(rb.position, Vector2.down, 1.5f, LayerMask.GetMask("Block"));
+        bool isGrounded = ray.collider != null;
 
-        if(ray.collider != null){
-            Debug.Log(ray.collider.gameObject.name + "");
-           
+        if (isGrounded && !wasGrounded)
+        {
+            // 처음 착지할 때만 실행
             isJumping = false;
             nowflying = false;
             anim.SetBool("Glind", false);
             anim.SetBool("ReturnIdle", false);
+            anim.SetBool("ReturnRun", true);
+            anim.SetBool("Jump", false);
             rb.gravityScale = 5;
-                if(automove == true){
-                    anim.SetBool("ReturnRun", true);
-                    anim.SetBool("Jump", false);
-                }
-                else{
-                     //anim.SetBool("ReturnIdle", true);
-                }
 
+            if (!landedEffectPlayed)
+            {
+                JumpEffect(); // 착지 이펙트 생성
+                landedEffectPlayed = true;
             }
-            
         }
-        }
+
+        wasGrounded = isGrounded;
+    }
+    else
+    {
+        wasGrounded = false;
+        landedEffectPlayed = false; // 공중에 뜨면 다시 이펙트 허용
+    }
+}
 
         public void SpeedUp(){
          //난이도 증가 함수
         // StartCoroutine(SpeedUpCorutine()); 시간에 따른 이동 속도 증가 삭제
             moveSpeed += 0.5f;
+        }
+        public void JumpEffect(){
+            int effectnumber = 2;
+            GameObject effct = GameManager.instance.poolManager.Get(effectnumber);
+            effct.transform.position = GameManager.instance.hamster.jumpEffectPos.transform.position;
         }
       
    
