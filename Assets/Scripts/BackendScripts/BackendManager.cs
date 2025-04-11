@@ -34,12 +34,14 @@ public class BackendManager : MonoBehaviour
             //AutoLogin();
 
 
-              PlayGamesPlatform.Instance.Authenticate(ProcessAuthentication);
+            PlayGamesPlatform.Instance.Authenticate(ProcessAuthentication);
             void ProcessAuthentication(SignInStatus status) {
+                moblieLog.text = "상태 " + status;
             if (status == SignInStatus.Success) {
                 GetAccessCode();
                 // Continue with Play Games Services
                 init_DataSetup();
+               
             } else {
                 // Disable your integration with Play Games Services or show a login button
                 // to ask users to sign-in. Clicking it should call
@@ -60,10 +62,12 @@ public class BackendManager : MonoBehaviour
         /* forceRefreshToken= */ false,
         code => {
           Debug.Log("구글 인증 코드 : " + code);
+             moblieLog.text = "구글 인증 코드 : " + code;
 
           Backend.BMember.GetGPGS2AccessToken(code, googleCallback =>
           {
             Debug.Log("GetGPGS2AccessToken 함수 호출 결과 " + googleCallback);
+             moblieLog.text = "GetGPGS2AccessToken 함수 호출 결과 " + googleCallback;
 
             string accessToken = "";
 
