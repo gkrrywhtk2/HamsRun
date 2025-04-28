@@ -18,7 +18,7 @@ private void OnTriggerExit2D(Collider2D collison) {
         switch(thisOject){
             case item.platform:
               GameManager.instance.mapManager.BasicMapSetting();
-              Debug.Log(gameObject.name +  "224 이동");
+            //  Debug.Log(gameObject.name +  "224 이동");
             break;
 
             case item.background:

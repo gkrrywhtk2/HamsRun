@@ -28,6 +28,7 @@ public class JumpScript : MonoBehaviour
 
     private Rigidbody2D rb;
     private Animator anim;
+    private bool jumpToken = false;
 
     //  
     public float coinVec;//100이 되면 코인 생성
@@ -125,6 +126,7 @@ public class JumpScript : MonoBehaviour
         isCharging = true;
         isJumping = true;
         jumpCharge = minJumpPower;
+         jumpToken = true;   // ⭐ 토큰 발급
 
         // anim.SetBool("Ready", true); 점프 슬라이드와 함꼐 호출
         //anim.SetBool("ReturnRun", false);
@@ -156,12 +158,17 @@ public class JumpScript : MonoBehaviour
             return;
         if(GameManager.instance.hamster.nowHit == true)
             return;
-         // if(isCharging )
-      // {
+        if (!jumpToken)
+        {
+            Debug.Log("🚫 유효하지 않은 터치 해제 ➔ 점프 수행 안 함");
+            return;
+        }
+        
+        
             isCharging = false;
             nowflying = true;
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpCharge); // 점프 수행
-           // Debug.Log(jumpCharge);
+
             jumpCharge = 0f;
             silderCharge = 0f;
          // 점프 애니메이션 실행
@@ -170,7 +177,7 @@ public class JumpScript : MonoBehaviour
             anim.SetBool("Jump", true);
              AudioManager.Instance.PlaySfx(AudioManager.Sfx.jump);
       //  }
-        
+        Debug.Log("점프 수행");
     }
    
 
@@ -223,37 +230,41 @@ private bool landedEffectPlayed = false;
 
 private void FixedUpdate()
 {
-    if (rb.linearVelocity.y < 0.05f)
+    // 항상 바닥 체크
+    RaycastHit2D ray = Physics2D.Raycast(rb.position, Vector2.down, 1.5f, LayerMask.GetMask("Block"));
+    bool isGrounded = ray.collider != null;
+
+    // 상태 변화 감지
+    if (!wasGrounded && isGrounded)
     {
-        RaycastHit2D ray = Physics2D.Raycast(rb.position, Vector2.down, 1.5f, LayerMask.GetMask("Block"));
-        bool isGrounded = ray.collider != null;
-
-        if (isGrounded && !wasGrounded)
-        {
-            // 처음 착지할 때만 실행
-            isJumping = false;
-            nowflying = false;
-            anim.SetBool("Glind", false);
-            anim.SetBool("ReturnIdle", false);
-            anim.SetBool("ReturnRun", true);
-            anim.SetBool("Jump", false);
-            rb.gravityScale = 5;
-
-            if (!landedEffectPlayed)
-            {
-                JumpEffect(); // 착지 이펙트 생성
-                landedEffectPlayed = true;
-            }
-        }
-
-        wasGrounded = isGrounded;
+        // 공중 → 착지
+        OnLanding();
     }
-    else
+    else if (wasGrounded && !isGrounded)
     {
-        wasGrounded = false;
-        landedEffectPlayed = false; // 공중에 뜨면 다시 이펙트 허용
+        // 바닥 → 공중 (점프 시작)
     }
+
+    wasGrounded = isGrounded;  // 상태 갱신
 }
+
+private void OnLanding()
+{
+    isJumping = false;
+    nowflying = false;
+    jumpToken = false;   // ⭐ 착지 시 토큰 무조건 회수
+
+    anim.SetBool("Glind", false);
+    anim.SetBool("ReturnIdle", false);
+    anim.SetBool("ReturnRun", true);
+    anim.SetBool("Jump", false);
+
+    rb.gravityScale = 5;
+
+    JumpEffect();  // 착지 이펙트 (한 번만 실행)
+    Debug.Log("✅ 착지!");
+}
+
 
         public void SpeedUp(){
          //난이도 증가 함수

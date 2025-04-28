@@ -25,7 +25,7 @@ private void Awake()
             seeds[i] = transform.GetChild(i).gameObject; // 자식 오브젝트 가져와서 배열에 추가
         }
 
-        Debug.Log($"🌱 seeds 배열이 자동으로 설정되었습니다. (총 {childCount}개)");
+        //Debug.Log($"🌱 seeds 배열이 자동으로 설정되었습니다. (총 {childCount}개)");
     }
         break;
         case Item.ComboCoint:

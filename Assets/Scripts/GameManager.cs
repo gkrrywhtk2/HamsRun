@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 
 public class GameManager : MonoBehaviour
@@ -49,6 +50,9 @@ public class GameManager : MonoBehaviour
         public GameObject buyButton;//햄스터 구매 버튼
 
 public GameOverUI gameoverUI;//게임 오버 UI 창
+public GameObject titleTexts;//타이틀 텍스트 오브젝트들 
+public TMP_Text GID_Text;
+public GameObject PopUp_Setting;
 
         void Start()
         {
@@ -274,7 +278,12 @@ IEnumerator CorutineStartSetting()
     
         
     }
-    
+    public void OnClickTitleSettingUI(){
+        PopUp_Setting.SetActive(true);
+    }
+    public void SetOffSettingUI(){
+         PopUp_Setting.SetActive(false);
+    }
 
 
     
