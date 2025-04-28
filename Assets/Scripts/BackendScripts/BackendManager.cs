@@ -22,171 +22,151 @@ public class BackendManager : MonoBehaviour
 
 
     //서버 연동 및 초기 설정 
-    void Start()
-    {
-        var bro = Backend.Initialize();
-
-        if (bro.IsSuccess())
-        {
-            Debug.Log("백엔드 초기화 성공 : " + bro);
-            moblieLog.text = "백엔드 초기화 성공 : " + bro;
-            
-            //AutoLogin();
-
-
-            PlayGamesPlatform.Instance.Authenticate(ProcessAuthentication);
-            void ProcessAuthentication(SignInStatus status) {
-                moblieLog.text = "상태 " + status;
-            if (status == SignInStatus.Success) {
-                GetAccessCode();
-                // Continue with Play Games Services
-                init_DataSetup();
-               
-            } else {
-                // Disable your integration with Play Games Services or show a login button
-                // to ask users to sign-in. Clicking it should call
-                // PlayGamesPlatform.Instance.ManuallyAuthenticate(ProcessAuthentication).
-                AutoLogin();
-            }}
-        }
-        else
-        {
-            Debug.Log("백엔드 초기화 실패 : " + bro);
-            moblieLog.text = "백엔드 초기화 실패 : " + bro;
-        }
+   void Start() {
+     Backend.Initialize();
+      PlayGamesPlatform.Instance.Authenticate(ProcessAuthentication);
+    }
+    void ProcessAuthentication(SignInStatus status) {
+      if (status == SignInStatus.Success) {
+                    //string googlehash = Backend.Utils.GetGoogleHash();
+       // Debug.Log("📢 현재 구글 해시키 (Base64) : " + googlehash);
+        GetAccessCode();
+        // Continue with Play Games Services
+      } else {
+        ShowGoogleLoginButton();
+        // Disable your integration with Play Games Services or show a login button
+        // to ask users to sign-in. Clicking it should call
+        // PlayGamesPlatform.Instance.ManuallyAuthenticate(ProcessAuthentication).
+      }
     }
 
-    public void GetAccessCode()
-    {
-      PlayGamesPlatform.Instance.RequestServerSideAccess(
-        /* forceRefreshToken= */ false,
-        code => {
-          Debug.Log("구글 인증 코드 : " + code);
-             moblieLog.text = "구글 인증 코드 : " + code;
+public GameObject googleLoginButton;
 
-          Backend.BMember.GetGPGS2AccessToken(code, googleCallback =>
-          {
-            Debug.Log("GetGPGS2AccessToken 함수 호출 결과 " + googleCallback);
-             moblieLog.text = "GetGPGS2AccessToken 함수 호출 결과 " + googleCallback;
-
-            string accessToken = "";
-
-            if (googleCallback.IsSuccess())
-            {
-              accessToken = googleCallback.GetReturnValuetoJSON()["access_token"].ToString();
-            }
-          });
-        });
-    }
-
-    //자동 로그인
-    private void AutoLogin()
-    {
-        BackendReturnObject bro = Backend.BMember.LoginWithTheBackendToken();
-        if (bro.IsSuccess())
-        {
-            Debug.Log("자동 로그인 성공"); //statusCode : 201
-             moblieLog.text = "자동 로그인 성공 : ";
-            init_DataSetup();
-        }
-        else
-        {
-            Debug.Log("자동 로그인 실패");
-             moblieLog.text = "자동 로그인 실패 : ";
-            StartGuestLogin();
-        }
-    }
-
-    // 서버에 저장된 데이터를 불러옴
-  public void init_DataSetup()
+private void ShowGoogleLoginButton()
 {
-    Debug.Log("초기 데이터 셋업 시작");
-    var bro = Backend.GameData.GetMyData("USER_DATA", new Where());
-
-    if (bro.IsSuccess())
-    {
-        Debug.Log("데이터 조회 성공");
-        LitJson.JsonData gameDataJson = bro.FlattenRows();
-
-        if (gameDataJson.Count <= 0)
-        {
-            Debug.LogWarning("데이터가 존재하지 않음");
-        }
-        else
-        {
-                        // 1. 서버로부터 데이터 파싱
-                        s_gamerID = gameDataJson[0]["s_gamerID"].ToString();
-                        s_bestScore = float.Parse(gameDataJson[0]["s_bestScore"].ToString());
-                        s_coin = int.Parse(gameDataJson[0]["s_coin"].ToString());
-
-                // 2. s_ownedHamsterList 파싱
-                if (gameDataJson[0].Keys.Contains("s_ownedHamsterList"))
-            {
-                LitJson.JsonData jsonDataList = gameDataJson[0]["s_ownedHamsterList"];
-                Debug.Log("서버로부터 받은 s_ownedHamsterList 원시 데이터: " + jsonDataList.ToJson());
-
-                s_ownedHamsterList.Clear();
-                for (int i = 0; i < jsonDataList.Count; i++)
-                {
-                    s_ownedHamsterList.Add((bool)jsonDataList[i]);
-                }
-            }
-                else
-                {
-                    Debug.LogWarning("s_ownedHamsterList가 없어 기본값으로 설정 후 저장함");
-
-                    // 기본값 설정
-                    GetOwnedHamsterList(); // 예: 용감햄만 true
-
-                    // 서버에 해당 필드 추가
-                    Param patchParam = new Param();
-                    patchParam.Add("s_ownedHamsterList", s_ownedHamsterList);
-
-                // string inDate = gameDataJson[0]["inDate"].ToString();
-                    var patchBro = Backend.GameData.Update("USER_DATA", new Where(), patchParam);
-
-                    if (patchBro.IsSuccess())
-                    {
-                        Debug.Log("기존 유저에게 s_ownedHamsterList 필드 추가 성공");
-                    }
-                    else
-                    {
-                        Debug.LogWarning("기존 유저에게 s_ownedHamsterList 필드 추가 실패: " + patchBro.GetMessage());
-                    }
-                }
-
-                        Debug.Log("초기 데이터 셋업 성공");
-                        Debug.Log(
-                            $"gamerID : {s_gamerID}\n" +
-                            $"s_bestScore : {s_bestScore}\n" +
-                            $"s_coin : {s_coin}\n"
-                        );
-        }
-    }
-    else
-    {
-        Debug.Log("초기 데이터 셋업 실패");
-    }
+    googleLoginButton.SetActive(true);
+}
+public void OnClickGoogleLogin()
+{
+    googleLoginButton.SetActive(false);  // 버튼 숨기기
+    PlayGamesPlatform.Instance.ManuallyAuthenticate(ProcessAuthentication);
 }
 
 
-
-    //게스트 로그인
-    public void StartGuestLogin()
-    {
-        BackendReturnObject bro = Backend.BMember.GuestLogin("게스트 로그인");
-        if (bro.IsSuccess())
+    public void GetAccessCode()
         {
-            Debug.Log("게스트 로그인 성공 : " + bro);
-              moblieLog.text = "게스트 로그인 성공 : " + bro;
-            Init_UserData();
+        PlayGamesPlatform.Instance.RequestServerSideAccess(
+            /* forceRefreshToken= */ false,
+            code => {
+            Debug.Log("구글 인증 코드 : " + code);
+
+            Backend.BMember.GetGPGS2AccessToken(code, googleCallback =>
+            {
+                Debug.Log("GetGPGS2AccessToken 함수 호출 결과 " + googleCallback);
+
+                string accessToken = "";
+
+                if (googleCallback.IsSuccess())
+                {
+                accessToken = googleCallback.GetReturnValuetoJSON()["access_token"].ToString();
+                }
+
+                Backend.BMember.AuthorizeFederation(accessToken, FederationType.GPGS2, callback =>
+                {
+                Debug.Log("뒤끝 로그인 성공했습니다. " + callback);
+                   init_DataSetup();   // ⭐ 이 시점에서 호출해야 안전!
+                });
+            });
+            });
+        }
+
+
+    // 서버에 저장된 데이터를 불러옴
+ public void init_DataSetup()
+{
+    Debug.Log("초기 데이터 셋업 시작");
+
+    var bro = Backend.GameData.GetMyData("USER_DATA", new Where());
+    Debug.Log($"데이터 조회 결과: StatusCode={bro.StatusCode}, Message={bro.GetMessage()}");
+
+    if (bro.IsSuccess())
+    {
+        LitJson.JsonData gameDataJson = bro.FlattenRows();
+
+                            if (gameDataJson.Count <= 0)
+                    {
+                        Debug.LogWarning("데이터가 존재하지 않음 ➔ 초기 데이터 삽입 시도");
+
+                        if (Init_UserData())
+                        {
+                            Debug.Log("초기 데이터 삽입 완료");
+                            
+                            // 삽입 직후 기본값 세팅
+                            s_coin = 0;
+                            s_bestScore = 0;
+                            GetOwnedHamsterList();
+
+                        }
+                        else
+                        {
+                            Debug.LogError("초기 데이터 삽입 실패 ➔ 데이터 셋업 중단");
+                        }
+
+                        return;
+                    }
+
+        // ⭐ 기존 데이터 파싱
+        Debug.Log("기존 데이터 파싱 시작");
+
+        s_gamerID = gameDataJson[0]["s_gamerID"].ToString();
+        s_bestScore = float.Parse(gameDataJson[0]["s_bestScore"].ToString());
+        s_coin = int.Parse(gameDataJson[0]["s_coin"].ToString());
+
+        // s_ownedHamsterList 처리
+        if (gameDataJson[0].Keys.Contains("s_ownedHamsterList"))
+        {
+            LitJson.JsonData jsonDataList = gameDataJson[0]["s_ownedHamsterList"];
+            Debug.Log("서버로부터 받은 s_ownedHamsterList 원시 데이터: " + jsonDataList.ToJson());
+
+            s_ownedHamsterList.Clear();
+            for (int i = 0; i < jsonDataList.Count; i++)
+            {
+                s_ownedHamsterList.Add((bool)jsonDataList[i]);
+            }
         }
         else
         {
-             moblieLog.text = "게스트 로그인 실패 : " + bro;
-            Debug.Log("게스트 로그인 실패 : " + bro);
+            Debug.LogWarning("s_ownedHamsterList가 없어 기본값으로 설정 후 저장함");
+
+            GetOwnedHamsterList();
+
+            Param patchParam = new Param();
+            patchParam.Add("s_ownedHamsterList", s_ownedHamsterList);
+
+            var patchBro = Backend.GameData.Update("USER_DATA", new Where(), patchParam);
+
+            if (patchBro.IsSuccess())
+            {
+                Debug.Log("기존 유저에게 s_ownedHamsterList 필드 추가 성공");
+            }
+            else
+            {
+                Debug.LogWarning("s_ownedHamsterList 필드 추가 실패: " + patchBro.GetMessage());
+            }
         }
+
+        Debug.Log("초기 데이터 셋업 성공");
+        Debug.Log(
+            $"gamerID : {s_gamerID}\n" +
+            $"s_bestScore : {s_bestScore}\n" +
+            $"s_coin : {s_coin}\n"
+        );
     }
+    else
+    {
+        Debug.LogError("초기 데이터 셋업 실패: " + bro.GetMessage());
+    }
+}
 
     //로그아웃(아직은 안쓰는 코드)
     public void StartLogout()
@@ -205,6 +185,12 @@ public class BackendManager : MonoBehaviour
             Debug.Log("로그아웃 실패 : " + bro);
         }
     }
+    //구글 로그인 확인
+
+
+
+
+
 
     //회원 탈퇴
     public void StartSignOut()
@@ -230,30 +216,35 @@ public class BackendManager : MonoBehaviour
     }
 
     //DB생성을 위한 초기 데이터 삽입
-    public void Init_UserData()
+   public bool Init_UserData()
+{
+    Param param = new Param();
+    Debug.Log("초기 데이터 삽입 시작");
+
+    BackendReturnObject bro = Backend.BMember.GetUserInfo();
+    s_gamerID = bro.GetReturnValuetoJSON()["row"]["gamerId"].ToString();
+    s_coin = 0;
+    s_bestScore = 0;
+    GetOwnedHamsterList();  // 기본 햄스터 리스트 세팅
+
+    param.Add("s_gamerID", s_gamerID);
+    param.Add("s_coin", s_coin);
+    param.Add("s_bestScore", s_bestScore);
+    param.Add("s_ownedHamsterList", s_ownedHamsterList);
+
+    var bro2 = Backend.GameData.Insert("USER_DATA", param);
+
+    if (bro2.IsSuccess())
     {
-        Param param = new Param();
-        Debug.Log("초기 데이터 삽입 시작");
-
-        BackendReturnObject bro = Backend.BMember.GetUserInfo();
-
-        s_gamerID = bro.GetReturnValuetoJSON()["row"]["gamerId"].ToString();
-        s_coin = 0;
-        s_bestScore = 0;
-        GetOwnedHamsterList();//초기 햄스터 데이터 세팅, 용감햄만 보유
-
-
-        param.Add("s_gamerID", s_gamerID);
-        param.Add("s_coin", s_coin);
-        param.Add("s_bestScore", s_bestScore);
-        param.Add("s_ownedHamsterList", s_ownedHamsterList);
-
-        var bro2 = Backend.GameData.Insert("USER_DATA", param);
-        if (bro2.IsSuccess())
-        {
-            Debug.Log("초기 데이터 삽입 성공");
-        }
+        Debug.Log("초기 데이터 삽입 성공");
+        return true;
     }
+    else
+    {
+        Debug.LogError("초기 데이터 삽입 실패: " + bro2.GetMessage());
+        return false;
+    }
+}
     
     //DB데이터 조회(현재는 로그만 출력)
     public void get_AllData()
