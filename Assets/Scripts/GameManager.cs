@@ -54,6 +54,7 @@ public GameObject titleTexts;//타이틀 텍스트 오브젝트들
 public TMP_Text GID_Text;
 public GameObject PopUp_Setting;
 
+
         void Start()
         {
            // player = GameObject.Find("Player").GetComponent<PlayerController>();
