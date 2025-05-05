@@ -9,6 +9,8 @@ public class GameOverUI : MonoBehaviour
      private int displayedScore = 0; // 현재 표시 중인 점수
     public TMP_Text seedScoreText;//획득한 해씨 Text
     public TMP_Text comboScoreText;//콤보 Text;
+    public TMP_Text beforeBestScoreText;//이전 최고기록 Text
+    public Animator bestScoreAnim;
 
       public void ShowFinalScore(int seedScore, int totalcomboScore, int maxComboScore, float distance )
     {
@@ -31,6 +33,7 @@ public class GameOverUI : MonoBehaviour
         yield return null;
     }
     
+    
     // 최종 점수 보정
     displayedScore = targetScore;
     scoreText.text = displayedScore.ToString("N0") + "점";
@@ -43,6 +46,13 @@ public class GameOverUI : MonoBehaviour
     comboScoreText.gameObject.SetActive(true);
     comboScoreText.text = totalcomboScore.ToString() + "개";
 
+ yield return new WaitForSecondsRealtime(0.5f); // ✅ TimeScale에 영향받지 않음
+
+     if(targetScore == GameManager.instance.backendManager.s_bestScore){
+            bestScoreAnim.SetTrigger("Play");//최고 점수라면 최고 점수 이펙트
+            beforeBestScoreText.text = "이전 최고 기록 갱신! : " + targetScore + " 점";
+        }
+
     //GameManager.instance.dataManager.CheakBestScore(targetScore);//Data메니져에서 최고기록 계산
    
 }
@@ -52,6 +62,7 @@ public void Init(){
      comboScoreText.gameObject.SetActive(false);
      scoreText.text = "";
      displayedScore = 0;
+      beforeBestScoreText.text = "이전 최고 기록 : " + GameManager.instance.backendManager.s_bestScore.ToString() + " 점";
 }
     
 }

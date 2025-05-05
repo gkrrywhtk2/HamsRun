@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class AudioManager : MonoBehaviour
 {
@@ -14,6 +15,9 @@ public class AudioManager : MonoBehaviour
     public AudioSource[] sfxPlayers;
     int channelIndex;
     public enum Sfx{button, jumpCharge, jump, col, getCombo, getSeed, down, dead, gameOver}
+    //UI image
+    public Image muteImage;
+    public Sprite[] muteSprite;//0 : mute 1 : unmute
     public void Awake()
     {
         Instance = this;
@@ -73,5 +77,32 @@ public class AudioManager : MonoBehaviour
             break;
         }
         
+    }
+
+    private bool soundOffTogle = false;
+
+    public void SoundButtonInPuase(){
+        //일시정지 중 사운드 버튼 토글,
+        if(soundOffTogle == false){
+            AllMute();
+            soundOffTogle = true;
+        }else{
+            Unmute();
+            soundOffTogle = false;
+        }
+    }
+    public void AllMute(){
+        bgmPlayer.mute = true;
+        for(int index = 0; index < sfxPlayers.Length; index++){
+            sfxPlayers[index].mute = true;
+        }
+        muteImage.sprite = muteSprite[0];
+    }
+    public void Unmute(){
+         bgmPlayer.mute = false;
+        for(int index = 0; index < sfxPlayers.Length; index++){
+            sfxPlayers[index].mute = false;
+        }
+          muteImage.sprite = muteSprite[1];
     }
 }

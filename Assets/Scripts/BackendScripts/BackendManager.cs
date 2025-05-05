@@ -18,114 +18,125 @@ public class BackendManager : MonoBehaviour
     public TMP_Text moblieLog;
     public TMP_Text GIDUI;// 유저인터페이스 UI 
     public GameObject PopUp_Warning;//경고창 팝업
+     public GameObject PopUp_Server;//경고창 팝업
 
 
     //서버 연동 및 초기 설정 
-  void Start()
+void Start()
 {
-    // 🔹 뒤끝 초기화 (동기 방식)
     var bro = Backend.Initialize();
+
     if (bro.IsSuccess())
     {
         Debug.Log("✅ 뒤끝 초기화 성공");
-
         GuestLogin();
     }
     else
-        {
-            Debug.LogError($"❌ 뒤끝 초기화 실패: {bro.GetMessage()}");
-
-                if (bro.GetMessage().ToLower().Contains("network"))
-                {
-                    moblieLog.text = "인터넷 연결을 확인해주세요.";
-                    PopUp_Warning.SetActive(true);
-                }
-                else
-                {
-                    moblieLog.text = "서버 초기화 실패. 잠시 후 다시 시도해주세요.";
-                }
-        }
-}
-    private void GuestLogin()
     {
-        BackendReturnObject guest = Backend.BMember.GuestLogin("게스트 로그인으로 로그인함");
+        Debug.LogError($"❌ 뒤끝 초기화 실패: {bro.GetMessage()}");
 
-        if (guest.IsSuccess())
+        // 인터넷 연결 오류 감지
+        if (bro.StatusCode == 0 || bro.GetMessage().Contains("HttpRequestException"))
         {
-            Debug.Log("✅ 게스트 로그인 성공");
-            init_DataSetup();
+            moblieLog.text = "인터넷 연결을 확인해주세요.";
+            if (PopUp_Warning != null)
+                PopUp_Warning.SetActive(true);
+            Debug.Log("인터넷 연결을 확인해주세요");
         }
         else
         {
-            Debug.LogWarning($"⚠️ 첫 번째 게스트 로그인 실패: {guest.GetMessage()}");
-
-            // ⭐ 1회 재시도
-            BackendReturnObject retryGuest = Backend.BMember.GuestLogin("게스트 로그인 재시도");
-
-            if (retryGuest.IsSuccess())
-            {
-                Debug.Log("✅ 재시도 후 게스트 로그인 성공");
-                init_DataSetup();
-            }
-            else
-            {
-                // 1. 서버 과도 요청 체크
-                if (retryGuest.IsTooManyRequestError())
-                {
-                    Debug.LogWarning("🚫 단기간에 너무 많은 요청을 보냄 (rate limit)");
-                    moblieLog.text = "요청이 너무 많습니다. 잠시 후 다시 시도해주세요.";
-                    return;
-                }
-
-                // 2. 응답 코드 및 메시지 확인
-                string status_S = retryGuest.GetStatusCode();
-                int status = int.Parse(status_S);
-                string errorCode = retryGuest.GetErrorCode();
-                string errorMessage = retryGuest.GetErrorMessage();
-                string fullMsg = retryGuest.GetMessage();
-
-                Debug.LogError($"❌ 재시도 실패 ➔ 상태 코드: {status}, 오류 코드: {errorCode}, 메시지: {fullMsg}");
-
-                // 3. 세션 만료 또는 서버에서 유저 삭제된 경우
-                if (status == 401 && errorCode == "BadUnauthorizedException")
-                {
-                    Debug.LogWarning("❌ 세션 만료 or 서버 유저 정보 없음 ➡️ 로컬 토큰 삭제");
-                    ClearLocalToken();
-                    return;
-                }
-
-                // 4. 서버 장애
-                if (status >= 500)
-                {
-                    Debug.LogWarning("🛠 서버 오류 (5xx) ➡️ 재시도 유도");
-                    moblieLog.text = "서버 오류입니다. 잠시 후 다시 시도해주세요.";
-                    return;
-                }
-
-                // 5. 그 외 기타 에러
-                Debug.LogWarning($"⚠️ 알 수 없는 오류 발생: {errorCode} / {errorMessage}");
-            }
+            moblieLog.text = "서버 초기화 실패. 잠시 후 다시 시도해주세요.";
         }
     }
+}
+
+   private void GuestLogin()
+{
+    BackendReturnObject guest = Backend.BMember.GuestLogin("게스트 로그인으로 로그인함");
+
+    if (guest.IsSuccess())
+    {
+        Debug.Log("✅ 게스트 로그인 성공");
+        init_DataSetup();
+        return;
+    }
+
+    Debug.LogWarning($"⚠️ 첫 번째 게스트 로그인 실패: {guest.GetMessage()}");
+
+    // 1회 재시도
+    BackendReturnObject retryGuest = Backend.BMember.GuestLogin("게스트 로그인 재시도");
+
+    if (retryGuest.IsSuccess())
+    {
+        Debug.Log("✅ 재시도 후 게스트 로그인 성공");
+        init_DataSetup();
+        return;
+    }
+
+    // 서버 점검 확인 먼저 하고, 이후 흐름은 그 안에서 제어
+    Backend.Utils.GetServerStatus(callback =>
+    {
+        if (callback.IsSuccess())
+        {
+            int serverStatus = int.Parse(callback.GetReturnValuetoJSON()["serverStatus"].ToString());
+
+            if (serverStatus == 2)
+            {
+                Debug.LogWarning("🔧 현재 서버 점검 중입니다.");
+                moblieLog.text = "현재 서버 점검 중입니다.";
+                PopUp_Server?.SetActive(true);
+                return;
+            }
+        }
+
+        if(retryGuest.GetMessage() == "bad customId, 잘못된 customId 입니다"){
+            Debug.LogWarning("❌ 세션 만료 or 서버 유저 정보 없음 ➡️ 로컬 토큰 삭제");
+            ClearLocalToken();
+            return;
+        }
+
+        // 서버 점검 아니면 여기서 나머지 에러 처리
+        if (retryGuest.IsTooManyRequestError())
+        {
+            Debug.LogWarning("🚫 단기간에 너무 많은 요청을 보냄 (rate limit)");
+            moblieLog.text = "요청이 너무 많습니다. 잠시 후 다시 시도해주세요.";
+            return;
+        }
+
+        string status_S = retryGuest.GetStatusCode();
+        int status = int.Parse(status_S);
+        string errorCode = retryGuest.GetErrorCode();
+        string errorMessage = retryGuest.GetErrorMessage();
+        string fullMsg = retryGuest.GetMessage();
+
+        Debug.LogError($"❌ 재시도 실패 ➔ 상태 코드: {status}, 오류 코드: {errorCode}, 메시지: {fullMsg}");
+
+/**
+        if (status == 401 && errorCode == "BadUnauthorizedException")
+        {
+            Debug.LogWarning("❌ 세션 만료 or 서버 유저 정보 없음 ➡️ 로컬 토큰 삭제");
+            ClearLocalToken();
+            return;
+        }
+        **/
+
+        if (status >= 500)
+        {
+            Debug.LogWarning("🛠 서버 오류 (5xx) ➡️ 재시도 유도");
+            moblieLog.text = "서버 오류입니다. 잠시 후 다시 시도해주세요.";
+            return;
+        }
+
+        // 기타 오류 처리 가능
+    });
+}
 
 
  private void ClearLocalToken()
 {
     Backend.BMember.DeleteGuestInfo(); // 기기 로컬 토큰 삭제
     Debug.Log("✅ 로컬 토큰 삭제 완료. 앱을 재시작합니다.");
-
-#if UNITY_EDITOR
-    UnityEditor.EditorApplication.isPlaying = false; // 유니티 에디터 종료
-#elif UNITY_ANDROID
-    AndroidJavaObject activity = new AndroidJavaClass("com.unity3d.player.UnityPlayer")
-        .GetStatic<AndroidJavaObject>("currentActivity");
-    activity.Call("finish");
-    System.Diagnostics.Process.GetCurrentProcess().Kill(); // 강제 종료
-#elif UNITY_IOS
-    Application.Quit(); // iOS는 강제종료 제한, 가능하면 사용자에게 안내만
-#else
-    Application.Quit(); // 기본 종료
-#endif
+    QuitGame();
 }
 
 
@@ -323,6 +334,7 @@ public class BackendManager : MonoBehaviour
 
     public void update_AllData(int seed, float score)
     {
+
         Param param = new Param();
         Debug.Log("모든 데이터 업데이트 시작");
 
@@ -334,7 +346,7 @@ public class BackendManager : MonoBehaviour
         {
             set_bestScore(score);
             param.Add("s_bestScore", s_bestScore);
-
+        
         }
         param.Add("s_ownedHamsterList", s_ownedHamsterList);
         var bro = Backend.GameData.Update("USER_DATA", new Where(), param);
@@ -347,8 +359,7 @@ public class BackendManager : MonoBehaviour
         {
             Debug.LogError("모든 데이터 업데이트 실패");
         }
-
-
+            
     }
 
     public string get_gamerID()
@@ -453,6 +464,21 @@ public class BackendManager : MonoBehaviour
         s_ownedHamsterList.Add(false);
     }
     public void WarningOff(){
-        PopUp_Warning.SetActive(false);
+        QuitGame();
+    }
+
+    public void QuitGame(){
+            #if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false; // 유니티 에디터 종료
+    #elif UNITY_ANDROID
+        AndroidJavaObject activity = new AndroidJavaClass("com.unity3d.player.UnityPlayer")
+            .GetStatic<AndroidJavaObject>("currentActivity");
+        activity.Call("finish");
+        System.Diagnostics.Process.GetCurrentProcess().Kill(); // 강제 종료
+    #elif UNITY_IOS
+        Application.Quit(); // iOS는 강제종료 제한, 가능하면 사용자에게 안내만
+    #else
+        Application.Quit(); // 기본 종료
+    #endif
     }
 }
