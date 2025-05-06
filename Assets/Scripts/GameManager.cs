@@ -53,6 +53,7 @@ public GameOverUI gameoverUI;//게임 오버 UI 창
 public GameObject titleTexts;//타이틀 텍스트 오브젝트들 
 public TMP_Text GID_Text;
 public GameObject PopUp_Setting;
+public Tutorial tutorial;
 
 
         void Start()
@@ -117,6 +118,11 @@ IEnumerator CorutineStartSetting()
     hamster.GetComponent<Rigidbody2D>().gravityScale = 5;
 
     isSetting = false; // 코루틴이 종료되었으므로 다시 실행 가능
+    if(backendManager.s_bestScore == 0){
+        //최고 기록이 0이라면 튜토리얼 실행
+        tutorial.gameObject.SetActive(true);
+        tutorial.Init();
+        }
 }
 
 
