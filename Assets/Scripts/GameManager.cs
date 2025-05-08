@@ -83,12 +83,13 @@ public void StartButton()
 IEnumerator CorutineStartSetting()
 {
 
-    Time.timeScale = 1; // 게임 시간 재개
-   gameoverUI.gameObject.SetActive(false);
-     hamster.GetComponent<Rigidbody2D>().gravityScale = 0;
+    Time.timeScale = 1;
+    gameoverUI.gameObject.SetActive(false);
+     hamster.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;//낙하 방지 해제
+    hamster.GetComponent<Rigidbody2D>().gravityScale = 0;
     ChangeSceneEffect.gameObject.SetActive(true);
     yield return new WaitForSeconds(1);
-      mainCamera.transform.position = new Vector3(0, 0, -10 );
+    mainCamera.transform.position = new Vector3(0, 0, -10 );
 
     instance.mapManager.FirstMapSetting();
     instance.mapManager.FirstBackroundSetting();
@@ -116,13 +117,14 @@ IEnumerator CorutineStartSetting()
     seedCounter = 0;
     hamster.transform.position = new Vector3(-6.5f, 4, 0); // 햄스터 위치 조정
     hamster.GetComponent<Rigidbody2D>().gravityScale = 5;
-
-    isSetting = false; // 코루틴이 종료되었으므로 다시 실행 가능
-    if(backendManager.s_bestScore == 0){
+ if(backendManager.s_bestScore == 0){
         //최고 기록이 0이라면 튜토리얼 실행
         tutorial.gameObject.SetActive(true);
         tutorial.Init();
         }
+    isSetting = false; // 코루틴이 종료되었으므로 다시 실행 가능
+
+   
 }
 
 
@@ -150,17 +152,16 @@ IEnumerator CorutineStartSetting()
 
         }
         IEnumerator RetrunMainScene_Corutine(){
- //메인 화면으로 돌아가는 버튼, 캐릭터 선택창에서 호출
-
-  ChangeSceneEffect.gameObject.SetActive(true);
-
- yield return new WaitForSeconds(1);//1초 뒤 활성화
-            title.gameObject.SetActive(true);
-            backGroundAnim.gameObject.SetActive(false);
-             characterSelectUI.gameObject.SetActive(false);
-            characterSelectUI_BackGround.gameObject.SetActive(false);
-            
-
+        //메인 화면으로 돌아가는 버튼, 캐릭터 선택창에서 호출
+        ChangeSceneEffect.gameObject.SetActive(true);
+        yield return new WaitForSecondsRealtime(1);
+        title.gameObject.SetActive(true);
+        backGroundAnim.gameObject.SetActive(false);
+        characterSelectUI.gameObject.SetActive(false);
+        characterSelectUI_BackGround.gameObject.SetActive(false);
+        pauseButtons.SetActive(false);//일시정시 버튼 비활성화
+        hamster.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Static;//낙하 방지용
+        Time.timeScale = 1;
         }
 
         public void ReStart(){
@@ -201,6 +202,9 @@ IEnumerator CorutineStartSetting()
 
         public void TogglePause()
     {
+        if(hamster.life <= 0)
+        return;//사망시 정지 금지
+
         if (isPaused)
         {
             ResumeGame();
@@ -240,9 +244,10 @@ IEnumerator CorutineStartSetting()
          backGroundObjectManager.StopCloudCreation();//구름 오브젝트 생성
          
         AudioManager.Instance.PlaySfx(AudioManager.Sfx.button);
-        ChangeSceneEffect.gameObject.SetActive(true);
-        yield return new WaitForSecondsRealtime(1); 
-         ReStart();
+       // ChangeSceneEffect.gameObject.SetActive(true);
+        yield return new WaitForSecondsRealtime(0); 
+         //ReStart(); 2025 05 08 테스트
+         RetrunMainScene();
     }
 
     public void RetrySetting(){

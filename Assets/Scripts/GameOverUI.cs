@@ -11,8 +11,9 @@ public class GameOverUI : MonoBehaviour
     public TMP_Text comboScoreText;//콤보 Text;
     public TMP_Text beforeBestScoreText;//이전 최고기록 Text
     public Animator bestScoreAnim;
+    private bool buttonLock;//점수 연출 끝난 이후에 버튼 작동 가능하도록
 
-      public void ShowFinalScore(int seedScore, int totalcomboScore, int maxComboScore, float distance )
+    public void ShowFinalScore(int seedScore, int totalcomboScore, int maxComboScore, float distance )
     {
         Init();
         int finalScore = (int)(distance * 10) + (totalcomboScore * 50) + (maxComboScore * 150);
@@ -21,48 +22,61 @@ public class GameOverUI : MonoBehaviour
         GameManager.instance.backendManager.update_AllData(seedScore,finalScore);//서버로 데이터 저장
     }
 
-    IEnumerator AnimateScore(int startScore, int targetScore, float duration, int seedScore, int totalcomboScore)
-{
-    
-    float time = 0;
-    while (time < duration)
+        IEnumerator AnimateScore(int startScore, int targetScore, float duration, int seedScore, int totalcomboScore)
     {
-        time += Time.unscaledDeltaTime; // ✅ Time.unscaledDeltaTime 사용
-        displayedScore = (int)Mathf.Lerp(startScore, targetScore, time / duration);
-        scoreText.text = displayedScore.ToString("N0") + "점"; // 100,000 형식으로 표시
-        yield return null;
-    }
-    
-    
-    // 최종 점수 보정
-    displayedScore = targetScore;
-    scoreText.text = displayedScore.ToString("N0") + "점";
+        
+        float time = 0;
+        while (time < duration)
+        {
+            time += Time.unscaledDeltaTime; // ✅ Time.unscaledDeltaTime 사용
+            displayedScore = (int)Mathf.Lerp(startScore, targetScore, time / duration);
+            scoreText.text = displayedScore.ToString("N0") + "점"; // 100,000 형식으로 표시
+            yield return null;
+        }
+        
+        
+        // 최종 점수 보정
+        displayedScore = targetScore;
+        scoreText.text = displayedScore.ToString("N0") + "점";
 
-    seedScoreText.gameObject.SetActive(true);
-    seedScoreText.text = seedScore.ToString() + "개";
+        seedScoreText.gameObject.SetActive(true);
+        seedScoreText.text = seedScore.ToString() + "개";
 
-    yield return new WaitForSecondsRealtime(0.5f); // ✅ TimeScale에 영향받지 않음
+        yield return new WaitForSecondsRealtime(0.5f); // ✅ TimeScale에 영향받지 않음
 
-    comboScoreText.gameObject.SetActive(true);
-    comboScoreText.text = totalcomboScore.ToString() + "개";
+        comboScoreText.gameObject.SetActive(true);
+        comboScoreText.text = totalcomboScore.ToString() + "개";
 
- yield return new WaitForSecondsRealtime(0.5f); // ✅ TimeScale에 영향받지 않음
+        yield return new WaitForSecondsRealtime(0.5f); // ✅ TimeScale에 영향받지 않음
 
-     if(targetScore == GameManager.instance.backendManager.s_bestScore){
+        if(targetScore == GameManager.instance.backendManager.s_bestScore){
             bestScoreAnim.SetTrigger("Play");//최고 점수라면 최고 점수 이펙트
-            beforeBestScoreText.text = "이전 최고 기록 갱신! : " + targetScore + " 점";
+            beforeBestScoreText.text = "최고 기록 갱신! : " + targetScore + " 점";
         }
 
-    //GameManager.instance.dataManager.CheakBestScore(targetScore);//Data메니져에서 최고기록 계산
-   
-}
+        //연출 종료 버튼락 해제
+        buttonLock = false;   
+    }
 
-public void Init(){
-    seedScoreText.gameObject.SetActive(false);
-     comboScoreText.gameObject.SetActive(false);
-     scoreText.text = "";
-     displayedScore = 0;
-      beforeBestScoreText.text = "이전 최고 기록 : " + GameManager.instance.backendManager.s_bestScore.ToString() + " 점";
-}
+    public void Init(){
+        seedScoreText.gameObject.SetActive(false);
+        comboScoreText.gameObject.SetActive(false);
+        scoreText.text = "";
+        displayedScore = 0;
+        beforeBestScoreText.text = "이전 최고 기록 : " + GameManager.instance.backendManager.s_bestScore.ToString() + " 점";
+        buttonLock = true;
+    }
+    public void ReStart(){
+        if(buttonLock == true)
+            return;
+        
+        GameManager.instance.StartButton();
+    }
+     public void ReturnTitle(){
+        if(buttonLock == true)
+            return;
+        
+        GameManager.instance.RetrunMainScene();
+    }
     
 }

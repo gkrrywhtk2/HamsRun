@@ -225,8 +225,8 @@ public class JumpScript : MonoBehaviour
   
 
 
-  private bool wasGrounded = false;
-private bool landedEffectPlayed = false;
+    private bool wasGrounded = false;
+    // private bool landedEffectPlayed = false;
 
 private void FixedUpdate()
 {
