@@ -52,8 +52,8 @@ public class GameManager : MonoBehaviour
 public GameOverUI gameoverUI;//게임 오버 UI 창
 public GameObject titleTexts;//타이틀 텍스트 오브젝트들 
 public TMP_Text GID_Text;
-public GameObject PopUp_Setting;
-public Tutorial tutorial;
+public Account account_UI;
+public Tutorial tutorial_UI;
 
 
         void Start()
@@ -119,8 +119,8 @@ IEnumerator CorutineStartSetting()
     hamster.GetComponent<Rigidbody2D>().gravityScale = 5;
  if(backendManager.s_bestScore == 0){
         //최고 기록이 0이라면 튜토리얼 실행
-        tutorial.gameObject.SetActive(true);
-        tutorial.Init();
+        tutorial_UI.gameObject.SetActive(true);
+        tutorial_UI.Init();
         }
     isSetting = false; // 코루틴이 종료되었으므로 다시 실행 가능
 
@@ -287,18 +287,17 @@ IEnumerator CorutineStartSetting()
             platforms[i].GetComponent<Repostiton>().enabled = true;//세팅후 활성화
             backGrounds[i].GetComponent<Repostiton>().enabled = true;//세팅후 활성화
         }
-    
-        
-    }
-    public void OnClickTitleSettingUI(){
-        PopUp_Setting.SetActive(true);
-    }
-    public void SetOffSettingUI(){
-         PopUp_Setting.SetActive(false);
-    }
+    } 
 
-
-    
+    public void Show_Account_UI()
+    {
+        account_UI.gameObject.SetActive(true);
+        account_UI.Init();
+    }
+    public void Hide_Account_UI(){
+        Time.timeScale = 1;//애니메이션 재생
+        account_UI.gameObject.SetActive(false);
+    }
 }
 
 

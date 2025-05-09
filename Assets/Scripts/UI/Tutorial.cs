@@ -79,7 +79,7 @@ public class Tutorial : MonoBehaviour
         page--;
         PageSetting(page);
     }
-     public void Button_Right(){
+    public void Button_Right(){
         //이전 페이지 이동 매서드
         if(page >= 4)
             return;
@@ -88,7 +88,9 @@ public class Tutorial : MonoBehaviour
         PageSetting(page);
     }
     public void Button_Start(){
-         Time.timeScale = 1; // 게임 시간 정지
+        if(GameManager.instance.isPlay == true)
+            Time.timeScale = 1; // 게임 시간 재생
+
         this.gameObject.SetActive(false);//이 게임오브젝트를 비활성화
     }
 }
