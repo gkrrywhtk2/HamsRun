@@ -7,5 +7,4 @@ public class HamsterData : ScriptableObject
     public string hamsterName;
     public int hamsterID;
     public Sprite idleImage;
-    //public bool haveHeadObject;//머리 위 오브젝트가 있는지?
 }
