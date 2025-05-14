@@ -151,7 +151,6 @@ public class JumpScript : MonoBehaviour
     
     public void OnJumpPerform()
     {
-        //터치 땟을 때 점프 수행
         if(GameManager.instance.hamster.nowDead == true)
             return;
         if(nowflying == true)
@@ -170,7 +169,6 @@ public class JumpScript : MonoBehaviour
 
         //점프 수행
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpCharge);
-
 
         //점프 후 변수 초기화
         jumpCharge = 0f;

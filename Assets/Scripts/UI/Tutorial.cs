@@ -4,26 +4,26 @@ using TMPro;
 
 public class Tutorial : MonoBehaviour
 {
-    //튜토리얼 팝업 
-
+    [Header("UI요소")]
     public Image mainImage;//메인 이미지
     public Sprite[] imageSprite;//메인 이미지 대치용 스프라이트
     public GameObject leftArrow;//왼쪽 화살표
     public GameObject rightArrow;//오른쪽 화살표
     public GameObject gameStart;//게임 시작
     public TMP_Text desc_Text;//설명 텍스트
-
-    //
     private int page;//페이지에 따른 연출
 
 
-    public void Init(){
+    public void Init()
+    {
         //초기화
+        gameObject.SetActive(true);
         Time.timeScale = 0; // 게임 시간 정지
         page = 0;
         PageSetting(page);
     }
-    public void PageSetting(int page){
+    public void PageSetting(int page)
+    {
         //페이지에 따른 분기
         switch(page){
             case 0 :
@@ -71,7 +71,8 @@ public class Tutorial : MonoBehaviour
             break;
         }
     }
-    public void Button_Left(){
+    public void Button_Left()
+    {
         //이전 페이지 이동 매서드
         if(page <= 0)
             return;
@@ -79,7 +80,8 @@ public class Tutorial : MonoBehaviour
         page--;
         PageSetting(page);
     }
-    public void Button_Right(){
+    public void Button_Right()
+    {
         //이전 페이지 이동 매서드
         if(page >= 4)
             return;
@@ -87,7 +89,8 @@ public class Tutorial : MonoBehaviour
         page++;
         PageSetting(page);
     }
-    public void Button_Start(){
+    public void Button_Start()
+    {
         if(GameManager.instance.isPlay == true)
             Time.timeScale = 1; // 게임 시간 재생
 

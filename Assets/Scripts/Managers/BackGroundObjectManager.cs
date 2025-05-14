@@ -35,25 +35,22 @@ public class BackGroundObjectManager : MonoBehaviour
                 cloud.sprite = clouds[randomImage];
 
                // 구름 속도 세팅
-float randomSpeed = Random.Range(0.5f, 1f);
+                float randomSpeed = Random.Range(0.5f, 1f);
 
-Animator cloudAnimator = cloud.GetComponent<Animator>();
-if (cloudAnimator != null)
-{
-    cloudAnimator.speed = randomSpeed;
-    Debug.Log(randomSpeed);
-}else{
-    Debug.Log("애니메이터가 존재하지 않습니다.");
-}
-
-
+                Animator cloudAnimator = cloud.GetComponent<Animator>();
+                if (cloudAnimator != null)
+                {
+                    cloudAnimator.speed = randomSpeed;
+                    Debug.Log(randomSpeed);
+                }else{
+                    Debug.Log("애니메이터가 존재하지 않습니다.");
+                }
                 // 위치 설정
                 RectTransform rectTransform = cloudParent.GetComponent<RectTransform>();
                 rectTransform.anchoredPosition = new Vector2(1500, randomOffset_Y); // y축 랜덤 설정
 
                 cloudParent.SetActive(true);
             }
-
             yield return new WaitForSeconds(randomOffset_Time); // 다음 생성까지의 대기 시
         }
 

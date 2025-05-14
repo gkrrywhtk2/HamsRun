@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class Account : MonoBehaviour
 {
+    [Header("UI요소")]
     public TMP_Text gamerID_Text;
     public TMP_Text earnedSeed_Text;
     public TMP_Text bestScore_Text;
@@ -36,9 +37,4 @@ public class Account : MonoBehaviour
     {
         developer_UI.SetActive(false);
     }
-
-    
-
-
-
 }

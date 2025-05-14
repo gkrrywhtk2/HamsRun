@@ -31,6 +31,7 @@ public class Hamster : MonoBehaviour
 
     [Header("스크립트 참조")]
     public JumpScript jump;
+    Rigidbody2D rb;
 
     void Start()
     {
@@ -38,10 +39,20 @@ public class Hamster : MonoBehaviour
         anim = GetComponent<Animator>();
         spr = GetComponent<SpriteRenderer>();
         jump = GetComponent<JumpScript>();
+        rb = GetComponent<Rigidbody2D>();
     }
     public void HamsterFirstSetting()
     {
         //GameStart함수에서 실행, 햄스터 오브젝트와 관련된 초기 설정값을 여기에 넣어두자
+        //0514추가 
+       // rb.bodyType = RigidbodyType2D.Dynamic;//낙하 방지 해제
+      //  rb.gravityScale = 0;
+        life = 3;
+        LifeCheak();
+        jump.moveSpeed = 10;
+        transform.position = new Vector3(-6.5f, 4, 0); // 햄스터 위치 조정
+        rb.gravityScale = 5;
+        //추가 종료
         fallDownStar.gameObject.SetActive(false);
         anim.SetBool("Ready", false);
         anim.SetBool("Revive", true);

@@ -4,6 +4,7 @@ using UnityEngine.UI;
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance;
+
     [Header("#BGM")]
     public AudioClip bgmClip;
     public float bgmVolume;
@@ -15,6 +16,7 @@ public class AudioManager : MonoBehaviour
     public AudioSource[] sfxPlayers;
     int channelIndex;
     public enum Sfx{button, jumpCharge, jump, col, getCombo, getSeed, down, dead, gameOver}
+
     //UI image
     public Image muteImage;
     public Sprite[] muteSprite;//0 : mute 1 : unmute
@@ -24,7 +26,8 @@ public class AudioManager : MonoBehaviour
         Init();
     }
 
-    void Init(){
+    void Init()
+    {
         //배경음 플레이어 초기화
         GameObject bgmObject = new GameObject("BgmPlayer");
         bgmObject.transform.parent = transform;
@@ -35,7 +38,7 @@ public class AudioManager : MonoBehaviour
         bgmPlayer.clip = bgmClip;
 
         //효과음 플레이어 초기화
-         GameObject sfxObject = new GameObject("SfxPlayer");
+        GameObject sfxObject = new GameObject("SfxPlayer");
         sfxObject.transform.parent = transform;
         sfxPlayers = new AudioSource[channels];
 
@@ -45,27 +48,29 @@ public class AudioManager : MonoBehaviour
             sfxPlayers[index].volume = sfxVolume;
         }
     }
-    public void PlayBgm(bool isPlay){
-       if(isPlay){
+    public void PlayBgm(bool isPlay)
+    {
+        if(isPlay){
         bgmPlayer.Play();
-       }else{
+        }else{
         bgmPlayer.Stop();
-       }
+        }
     }
-    public void PauseBgm(bool pause){
-       if(pause){
+    public void PauseBgm(bool pause)
+    {
+        if(pause){
         bgmPlayer.Pause();
-       }else{
+        }else{
         bgmPlayer.Play();
-       }
+        }
     }
     public void PlaySfx(Sfx sfx)
-{
-    PlaySfx(sfx, 0.1f); // 기본 볼륨을 1.0f로 설정
-}
+    {
+        PlaySfx(sfx, 0.1f); // 기본 볼륨을 1.0f로 설정
+    }
 
-    public void PlaySfx(Sfx sfx, float volume){
-
+    public void PlaySfx(Sfx sfx, float volume)
+    {
         for(int index = 0;index < sfxPlayers.Length; index++){
         int loopIndex = (index + channelIndex) % sfxPlayers.Length;
 
@@ -76,12 +81,11 @@ public class AudioManager : MonoBehaviour
             sfxPlayers[loopIndex].Play();
             break;
         }
-        
     }
 
     private bool soundOffTogle = false;
-
-    public void SoundButtonInPuase(){
+    public void SoundButtonInPuase()
+    {
         //일시정지 중 사운드 버튼 토글,
         if(soundOffTogle == false){
             AllMute();
@@ -91,18 +95,20 @@ public class AudioManager : MonoBehaviour
             soundOffTogle = false;
         }
     }
-    public void AllMute(){
+    public void AllMute()
+    {
         bgmPlayer.mute = true;
         for(int index = 0; index < sfxPlayers.Length; index++){
             sfxPlayers[index].mute = true;
         }
         muteImage.sprite = muteSprite[0];
     }
-    public void Unmute(){
-         bgmPlayer.mute = false;
+    public void Unmute()
+    {
+        bgmPlayer.mute = false;
         for(int index = 0; index < sfxPlayers.Length; index++){
             sfxPlayers[index].mute = false;
         }
-          muteImage.sprite = muteSprite[1];
+        muteImage.sprite = muteSprite[1];
     }
 }
