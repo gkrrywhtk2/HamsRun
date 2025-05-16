@@ -65,7 +65,6 @@ public class GameManager : MonoBehaviour
         Application.targetFrameRate = 90;
         gameShadow.gameObject.SetActive(false);
         hamster.GetComponent<Rigidbody2D>().gravityScale = 0;
-        AudioManager.Instance.PlayBgm(true);  
     }
 
     void Awake()
@@ -92,7 +91,7 @@ public class GameManager : MonoBehaviour
         hamster.GetComponent<Rigidbody2D>().gravityScale = 0;
         ChangeSceneEffect.gameObject.SetActive(true);
 
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(1f);
         AudioManager.Instance.PlayBgm(true); // 배경음
         mainCamera.transform.position = new Vector3(0, 0, -10 ); //카메라 재설정
 
@@ -144,12 +143,11 @@ public class GameManager : MonoBehaviour
 
         public void RetrunMainScene()
         {
-            AudioManager.Instance.PlaySfx(AudioManager.Sfx.button);//버튼클릭
             StartCoroutine(RetrunMainScene_Corutine());    
         }
 
-        IEnumerator RetrunMainScene_Corutine()
-        {
+    IEnumerator RetrunMainScene_Corutine()
+    {
         //메인 화면으로 돌아가는 버튼, 캐릭터 선택창에서 호출
         ChangeSceneEffect.gameObject.SetActive(true);
         yield return new WaitForSecondsRealtime(1);
@@ -160,6 +158,7 @@ public class GameManager : MonoBehaviour
         pauseButtons.SetActive(false);//일시정시 버튼 비활성화
         hamster.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Static;//낙하 방지용
         Time.timeScale = 1;
+        AudioManager.Instance.PlayBgm(true);  
         }
 
         public void ReStart()
@@ -235,7 +234,7 @@ public class GameManager : MonoBehaviour
     }
     IEnumerator CorutineReturnTitle()
     {
-        backGroundObjectManager.StopCloudCreation();//구름 오브젝트 생성
+        backGroundObjectManager.StopCloudCreation();//구름 오브젝트 비활성화
         AudioManager.Instance.PlaySfx(AudioManager.Sfx.button);
         yield return new WaitForSecondsRealtime(0); 
         RetrunMainScene();
