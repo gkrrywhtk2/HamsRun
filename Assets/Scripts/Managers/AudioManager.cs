@@ -51,7 +51,6 @@ public class AudioManager : MonoBehaviour
     public void PlayBgm(bool isPlay)
     {
         if(isPlay){
-        bgmPlayer.time = 0f; // 재생 위치를 0초로 초기화
         bgmPlayer.Play();
         }else{
         bgmPlayer.Stop();
