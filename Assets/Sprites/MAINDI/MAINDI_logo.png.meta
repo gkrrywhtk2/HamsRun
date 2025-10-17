@@ -160,7 +160,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      MAINDI_logo_0: -7959052846058728988
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

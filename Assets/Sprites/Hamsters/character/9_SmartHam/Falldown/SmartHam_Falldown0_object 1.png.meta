@@ -185,7 +185,9 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      SmartHam_Falldown0_object 1_0: 6989090629531325014
+      SmartHam_Falldown0_object 1_1: -4199605809626715477
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,0 +1,5 @@
+# ninja log v5
+155	274	1760714562518182934	/Users/fastkim99/Documents/Git_2025/HamsRun/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/q2b2y5m4/obj/arm64-v8a/libswappywrapper.so	cf5e6a833192a503
+0	155	1760714562400149156	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	992a55b8c21aa35
+0	368	1760714598648953931	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	992a55b8c21aa35
+369	571	1760714598851103816	/Users/fastkim99/Documents/Git_2025/HamsRun/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/q2b2y5m4/obj/arm64-v8a/libswappywrapper.so	cf5e6a833192a503
